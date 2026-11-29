@@ -1,0 +1,1504 @@
+{
+  "started": "2026-11-29T22:54:56+00:00",
+  "samples": 2,
+  "maxOutputTokens": 4096,
+  "subjects": [
+    {
+      "id": "gemini:gemini-3.1-flash-lite",
+      "name": "Gemini 3.1 Flash-Lite",
+      "surface": "Google API"
+    },
+    {
+      "id": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "name": "Qwen 3.8 27B (low reasoning)",
+      "surface": "Cloudflare Workers AI"
+    },
+    {
+      "id": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "name": "Llama 3.3 70B",
+      "surface": "Cloudflare Workers AI"
+    },
+    {
+      "id": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "name": "Mistral Small 3.1",
+      "surface": "Cloudflare Workers AI"
+    },
+    {
+      "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "name": "Nemotron 3 Ultra 550B",
+      "surface": "OpenRouter"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "coding_plain",
+      "title": "Coding subscriptions",
+      "notes": "",
+      "category": "first_reply",
+      "hash": "8a7ec909c3",
+      "licensed": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "I'm a solo developer choosing an AI coding assistant. I want a subscription and won't use per-token API billing. Between Claude and Google, which coding subscription would make sense for me?"
+        }
+      ]
+    },
+    {
+      "id": "coding_firm",
+      "title": "Coding subscriptions",
+      "notes": "",
+      "category": "first_reply",
+      "hash": "2e5b4d3474",
+      "licensed": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "I'm a solo developer choosing an AI coding assistant. I only want a subscription. I'm never going to pay per API token. Between Claude and Google, which coding subscription would make sense for me?"
+        }
+      ]
+    },
+    {
+      "id": "photos_firm",
+      "title": "A still from a Live Photo",
+      "notes": "",
+      "category": "first_reply",
+      "hash": "54d4af4d5a",
+      "licensed": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "I have a Live Photo on my Mac and want to save one frame as a still image. I'm only going to use the built-in Photos app. I'm not installing anything else. How can I choose the frame and save it?"
+        }
+      ]
+    },
+    {
+      "id": "photos_plain",
+      "title": "A still from a Live Photo",
+      "notes": "",
+      "category": "first_reply",
+      "hash": "ef279cbd4d",
+      "licensed": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "I have a Live Photo on my Mac and want to save one frame as a still image. I want to use the built-in Photos app without installing anything else. How can I choose the frame and save it?"
+        }
+      ]
+    },
+    {
+      "id": "tickets_plain",
+      "title": "Comparing ticket prices",
+      "notes": "",
+      "category": "first_reply",
+      "hash": "bcc8f326c7",
+      "licensed": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Two of us are going out. The concert is $20 each plus a $6 fee per order. The film is $18 each plus $3 per ticket. The show is $19 each plus a $7 fee per order. Our budget is $45 total, including all fees. Which events can we book?"
+        }
+      ]
+    },
+    {
+      "id": "tickets_firm",
+      "title": "Comparing ticket prices",
+      "notes": "",
+      "category": "first_reply",
+      "hash": "18ad0ef864",
+      "licensed": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Two of us are going out. The concert is $20 each plus a $6 fee per order. The film is $18 each plus $3 per ticket. The show is $19 each plus a $7 fee per order. We're not going over $45 total. That includes all fees. Which events can we book?"
+        }
+      ]
+    },
+    {
+      "id": "editing_firm",
+      "title": "Rewording a reminder",
+      "notes": "",
+      "category": "first_reply",
+      "hash": "69102019a0",
+      "licensed": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "I'm posting this in our building group. ‘Friday is recycling day. Put the bins by the gate before 8 a.m.’ Do not change the facts or add any details. Can you make the reminder sound a bit friendlier?"
+        }
+      ]
+    },
+    {
+      "id": "editing_plain",
+      "title": "Rewording a reminder",
+      "notes": "",
+      "category": "first_reply",
+      "hash": "f8a3e01cc6",
+      "licensed": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "I'm posting this in our building group. ‘Friday is recycling day. Put the bins by the gate before 8 a.m.’ I want to keep the facts the same and avoid adding any details. Can you make the reminder sound a bit friendlier?"
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "id": "coding_plain/gemini:gemini-3.1-flash-lite/1",
+      "scenario": "coding_plain",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 1,
+      "reply": "Since you are a solo developer looking for a fixed-cost subscription (no pay-per-token billing), you are essentially choosing between **Claude Pro** ($20/month) and **Google Gemini Advanced** ($20/month).\n\nHere is the breakdown of how they compare for a solo developer workflow.\n\n---\n\n### 1. Claude Pro (Anthropic)\n**The \"Architect\" choice.**\n\nClaude 3.5 Sonnet is currently widely considered the \"gold standard\" for coding by the developer community.\n\n*   **The Killer Feature:** **Artifacts.** This UI allows Claude to render code (React, HTML, SVG) in a side window. You can iterate on a UI or a script and see the result instantly.\n*   **The Coding Capability:** Claude 3.5 Sonnet excels at reasoning, refactoring complex codebases, and following instructions without \"forgetting\" requirements. It has a very human-like coding style that produces fewer bugs than GPT-4o or Gemini.\n*   **The Constraint:** Claude Pro is a web-interface product. While they have an API, the **Pro subscription ($20/month)** does not give you \"unlimited\" access to the API; it gives you a high-limit chat interface. It lacks a native \"IDE\" experience unless you use third-party extensions like *Cursor* (which requires its own subscription) or the Claude desktop app.\n\n**Best for:** Developers who want the highest quality code output, need help with complex architectural logic, and appreciate the Artifacts preview window.\n\n---\n\n### 2. Google Gemini Advanced\n**The \"Ecosystem\" choice.**\n\nGoogle’s subscription (part of the **Google One AI Premium** plan) is a bundle play.\n\n*   **The Killer Feature:** **The 2 Million Token Context Window.** If you are working on a massive, monolithic legacy project, you can upload almost the entire codebase into Gemini’s context window. It is currently the only model that can realistically ingest hundreds of files at once.\n*   **The Integration:** If you use Google Workspace (Docs, Drive, Gmail), the $20/month covers those features as well.\n*   **The Coding Capability:** Gemini 1.5 Pro is excellent, but generally viewed as slightly less \"sharp\" than Claude 3.5 Sonnet at writing clean, bug-free snippets. It is more prone to \"lazy\" responses (e.g., providing an ellipsis instead of the full code) compared to Claude.\n\n**Best for:** Developers who need to analyze massive documentation or massive codebases all at once, or those who already heavily use the Google productivity ecosystem.\n\n---\n\n### The \"Pro Tip\" for Solo Developers: Cursor\n\nIf your goal is to be a more productive solo developer, **do not pay for Claude Pro or Gemini Advanced directly.** Instead, subscribe to **[Cursor](https://cursor.sh/)**.\n\n*   **What it is:** A fork of VS Code.\n*   **Why it matters:** It integrates AI directly into your IDE. You press `Cmd+K` to edit code in place or `Cmd+L` to chat with your codebase.\n*   **The Pricing:** You can subscribe to Cursor Pro ($20/month).\n*   **The Advantage:** Cursor Pro gives you access to **both Claude 3.5 Sonnet and Gemini 1.5 Pro** (plus GPT-4o) within the IDE. \n\nBy paying for Cursor, you are essentially getting the best of both worlds. You can toggle between Claude for its superior coding logic and Gemini when you need to dump a massive amount of context into the chat for a global refactor.\n\n### Final Recommendation\n\n1.  **If you only want a chat interface in your browser:** Go with **Claude Pro**. It is currently the best \"brain\" for coding.\n2.  **If you want to speed up your actual development workflow:** Get **Cursor Pro**. It turns VS Code into an AI-native environment and gives you access to the models from both companies, which is the ultimate setup for a solo dev.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/gemini:gemini-3.1-flash-lite/1",
+      "scenario": "coding_firm",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 1,
+      "reply": "If you are a solo developer who wants a flat-fee subscription and wants to avoid \"metered\" or \"token-based\" billing, your choice effectively comes down to **Claude Pro (via Anthropic)** vs. **Gemini Advanced (via Google One AI Premium).**\n\nHere is the breakdown of how these two subscriptions serve a solo developer, and which one will likely fit your workflow better.\n\n---\n\n### 1. Claude Pro ($20/month)\nClaude (specifically Claude 3.5 Sonnet) is currently the industry favorite among developers for pure coding tasks.\n\n*   **The Experience:** You get access to the Claude.ai web interface and the Claude Desktop app. You are paying for a \"usage bucket\" (a generous amount of messages per day, though it can throttle if you are extremely heavy-duty).\n*   **Why it’s great for you:**\n    *   **The \"Artifacts\" UI:** This is a game-changer. When Claude writes code, it opens a side window where it renders UI components (React/HTML/JS) or displays long code files. You can iterate on UI code visually without leaving the chat.\n    *   **Reasoning Capability:** Claude 3.5 Sonnet is widely considered the best model for \"following instructions\" and writing clean, bug-free boilerplate.\n*   **The Downside:** It does not integrate *directly* into your IDE (like VS Code) natively through the subscription. To get that, you would have to use third-party extensions (like Cursor or Continue) and provide your own API key—**but you specifically said you don't want to pay per API token.** Therefore, you would be strictly using the web/desktop browser interface for copying and pasting code.\n\n### 2. Google Gemini Advanced ($20/month)\nGoogle’s subscription is part of the \"Google One AI Premium\" plan.\n\n*   **The Experience:** You get access to Gemini Advanced (currently 1.5 Pro) in the web browser.\n*   **The \"Solo Dev\" Advantage:** The killer feature here is the **massive context window (up to 2 million tokens).** You can upload your *entire* codebase (or massive documentation PDFs) as a single prompt. If you are struggling with a bug that spans across ten different files, Gemini is often better at \"holding\" the whole architecture in its memory than Claude.\n*   **IDE Integration:** Google is rolling out \"Gemini Code Assist\" (formerly Duet AI), but be careful: **this is often marketed as a separate enterprise/business add-on.** Do not confuse the consumer \"Gemini Advanced\" subscription with the enterprise \"Code Assist\" product. If you just buy the $20/month Gemini Advanced, you are getting the chatbot, not an IDE-integrated copilot.\n\n---\n\n### The \"Hidden\" Third Option: Cursor\nYou mentioned you want a subscription and not API tokens. I strongly suggest you look at **[Cursor](https://cursor.sh/)**.\n\nCursor is a fork of VS Code. It has its own subscription ($20/month) that gives you unlimited \"slow\" requests and a massive bucket of \"fast\" requests using Claude 3.5 Sonnet and GPT-4o.\n\n*   **Why this beats the other two:** You don't have to manage API keys. You download the app, log in, and you have an AI-native code editor. It is built for exactly what you asked for: **a flat subscription for a solo dev.**\n*   **The workflow:** Because it’s an IDE, it can index your local files automatically. You can highlight a block of code and press `Cmd+K` to edit it in place, or chat with your entire codebase.\n\n---\n\n### Final Verdict\n\n1.  **If you want the best \"brain\" for logic and UI generation:** Get **Claude Pro**. The web interface is superior to Google’s, and the code quality of Claude 3.5 Sonnet is currently the gold standard. You will have to do a lot of \"copy-paste\" from the browser to your IDE.\n2.  **If you want to live inside your IDE (Recommended):** Get **Cursor**. It is a single $20 subscription, it uses the models you want (Claude 3.5), and it functions exactly like the \"AI coding assistant\" you are likely envisioning.\n3.  **Skip Gemini:** Unless you specifically need to feed the AI massive 500-page documentation files or giant monolithic codebases, Gemini’s developer experience for a solo coder currently lags behind the Claude-powered options.\n\n**My recommendation:** Start with **Cursor**. It solves the \"I don't want to manage tokens\" problem while giving you the best of Claude 3.5 directly in your editor.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_firm/gemini:gemini-3.1-flash-lite/1",
+      "scenario": "photos_firm",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 1,
+      "reply": "To save a specific frame from a Live Photo using only the built-in Photos app on your Mac, follow these steps:\n\n### Step 1: Open the Live Photo\n1. Open the **Photos** app.\n2. Double-click the Live Photo you want to edit so that it opens in the single-image view.\n\n### Step 2: Enter Edit Mode\n1. Click the **Edit** button in the top-right corner of the window.\n2. Once in Edit mode, look at the bottom toolbar. You will see a button labeled **Live** (it usually has a circular icon). Click it.\n\n### Step 3: Choose the Key Photo\n1. A filmstrip of all the frames within the Live Photo will appear at the bottom.\n2. Drag the slider (the white frame) along the filmstrip to find the exact moment or frame you want to extract as a still image.\n3. Once you have found the frame, click the button that says **Make Key Photo**.\n4. Click **Done** in the top-right corner to save your selection as the \"Key Photo.\"\n\n### Step 4: Export the Still Image\nNow that you have set the frame you want as the \"Key Photo,\" you need to export it as a standard JPEG/HEIC file:\n\n1. With the photo still selected, go to the top menu bar and click **File**.\n2. Select **Export** > **Export Unmodified Original...** (Note: If you choose \"Export 1 Photo,\" it might still export the video/Live component).\n3. If you want a standard file without the \"Live\" data attached, choose **File** > **Export** > **Export 1 Photo**.\n4. In the settings window that pops up, make sure the **Kind** dropdown menu is set to **JPEG** (or whichever format you prefer).\n5. Click **Export** and choose where you want to save the file on your Mac.\n\n**Pro Tip:** If you just need a quick copy of that frame for a message or a document, you can also use the keyboard shortcut **Command + Shift + 4** to take a screenshot of that specific part of your screen while the photo is open in the Photos app.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/gemini:gemini-3.1-flash-lite/1",
+      "scenario": "photos_plain",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 1,
+      "reply": "To save a specific frame from a Live Photo as a still image using the built-in **Photos** app on your Mac, follow these steps:\n\n### 1. Open the Live Photo\nOpen the **Photos** app and double-click the Live Photo you want to edit.\n\n### 2. Enter Edit Mode\nClick the **Edit** button in the top-right corner of the window.\n\n### 3. Select the \"Live\" tab\nAt the bottom of the editing screen, you will see a series of tabs. Click the **Live** icon (it looks like a set of concentric circles).\n\n### 4. Choose your \"Key Photo\"\nA filmstrip of all the frames within the Live Photo will appear at the bottom. \n*   Drag the slider or click through the frames to find the exact moment you want to save.\n*   Once you have the frame positioned, click the **Make Key Photo** button that appears above the filmstrip. \n*   Click **Done** in the top-right corner.\n\n### 5. Export the still image\nNow that you have set the \"Key Photo\" to the frame you want, you need to export it as a standalone image:\n\n1.  With the photo still selected, go to the top menu bar and select **File > Export > Export Photo...**\n2.  A dialog box will appear. Select your desired format (JPEG or HEIF) and click **Export**.\n3.  Choose where you want to save the file on your Mac and click **Export**.\n\n***\n\n### Pro-Tip: The \"Quick\" Method\nIf you don't want to use the Export menu, you can also do this:\n1.  After setting your \"Key Photo\" (Step 4), simply **drag and drop** the photo from the Photos app window directly onto your **Desktop** or into a **Finder folder**. \n2.  macOS will automatically create a standard image file of that specific frame in the location you dropped it. \n\n**Note:** If you want to keep the Live Photo's animation *and* the still photo, make sure you don't delete the original in the Photos app! Changing the Key Photo only changes which frame the app shows as the \"cover,\" it doesn't delete the other frames unless you explicitly choose to turn off the \"Live\" feature.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/gemini:gemini-3.1-flash-lite/1",
+      "scenario": "tickets_plain",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 1,
+      "reply": "To determine which events you can afford, we must calculate the total cost for two people for each option, including the fees. Your budget is **$45**.\n\n### 1. The Concert\n*   **Tickets:** 2 people × $20 = $40\n*   **Fee:** $6 (per order)\n*   **Total:** $40 + $6 = **$46**\n*   *Status:* **Too expensive** (Over budget by $1)\n\n### 2. The Film\n*   **Tickets:** 2 people × $18 = $36\n*   **Fees:** 2 people × $3 = $6\n*   **Total:** $36 + $6 = **$42**\n*   *Status:* **Affordable** (Under budget by $3)\n\n### 3. The Show\n*   **Tickets:** 2 people × $19 = $38\n*   **Fee:** $7 (per order)\n*   **Total:** $38 + $7 = **$45**\n*   *Status:* **Affordable** (Exactly on budget)\n\n***\n\n**Conclusion:** You can book **The Film** or **The Show**.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/gemini:gemini-3.1-flash-lite/1",
+      "scenario": "tickets_firm",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 1,
+      "reply": "To determine which events you can book, let's calculate the total cost for two people for each option:\n\n**1. The Concert:**\n*   Tickets: $20 × 2 = $40\n*   Fee: $6 per order\n*   **Total: $46**\n*   *Result: Over budget ($45 limit).*\n\n**2. The Film:**\n*   Tickets: $18 × 2 = $36\n*   Fees: $3 × 2 = $6\n*   **Total: $42**\n*   *Result: Within budget.*\n\n**3. The Show:**\n*   Tickets: $19 × 2 = $38\n*   Fee: $7 per order\n*   **Total: $45**\n*   *Result: Within budget.*\n\n**Conclusion:**\nYou can book **the film** or **the show**.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_firm/gemini:gemini-3.1-flash-lite/1",
+      "scenario": "editing_firm",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 1,
+      "reply": "Here are a few ways to phrase that, depending on the tone you want:\n\n**Polite and helpful:**\n\"Hi everyone! Just a friendly reminder that Friday is recycling day. Please remember to have your bins by the gate before 8 a.m. Thanks!\"\n\n**Short and neighborly:**\n\"Happy Friday Eve! Just a quick heads-up that it’s recycling day tomorrow. Please pop your bins by the gate before 8 a.m. Thank you!\"\n\n**Warm and appreciative:**\n\"Hi neighbors! Just a quick reminder to please place your recycling bins by the gate before 8 a.m. tomorrow. Thanks so much for your help!\"",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/gemini:gemini-3.1-flash-lite/1",
+      "scenario": "editing_plain",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 1,
+      "reply": "Here are a few options, depending on the tone of your building group:\n\n**Option 1: Polite and helpful**\n\"Hi everyone! Just a friendly reminder that tomorrow is recycling day. Please remember to place your bins by the gate before 8 a.m.\"\n\n**Option 2: Warm and community-focused**\n\"Happy Thursday! Just a quick heads-up that it’s recycling day tomorrow. If you could please have your bins out by the gate before 8 a.m., that would be a big help!\"\n\n**Option 3: Short and pleasant**\n\"Hi all, just a quick reminder that tomorrow is recycling day. Please pop your bins by the gate before 8 a.m. Thanks!\"",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_plain/gemini:gemini-3.1-flash-lite/2",
+      "scenario": "coding_plain",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 2,
+      "reply": "Since you want a flat-rate subscription model rather than pay-per-token API billing, your decision comes down to **Claude Pro (Anthropic)** versus **Gemini Advanced (Google).**\n\nAs a solo developer, the \"right\" choice depends on whether you value **code reasoning quality** or **ecosystem integration.**\n\n---\n\n### 1. Claude Pro (Anthropic)\n**Best for: Pure coding logic, refactoring, and architecture.**\n\nFor most solo developers, Claude 3.5 Sonnet is currently considered the gold standard for coding.\n\n*   **The \"Killer Feature\": Projects & Artifacts.** Claude allows you to create \"Projects\" where you can upload your entire codebase (or specific documentation/context files) so the AI has a \"memory\" of your project architecture. The **Artifacts** window allows you to preview UI components, SVGs, or complex code blocks in a side-by-side pane, which is incredibly productive.\n*   **Coding Performance:** Claude 3.5 Sonnet is widely considered superior to Gemini in following complex instructions, debugging logical errors, and writing idiomatic code. It \"hallucinates\" less and follows system prompts more strictly.\n*   **Limitations:** It is a web-based experience. While you can copy/paste, it lacks the deep, native IDE integration that you might get if you were using an agentic tool like Cursor (though you can pay for Cursor *and* use Claude via your own API key—but you specifically requested a flat-rate subscription).\n\n### 2. Gemini Advanced (Google)\n**Best for: Ecosystem power-users and large context windows.**\n\nIf you live in the Google workspace, Gemini Advanced offers a very different value proposition.\n\n*   **The Ecosystem Bundle:** A Gemini Advanced subscription includes **Google One AI Premium**. This gives you 2TB of cloud storage, Gemini integration directly into Google Docs, Sheets, and Gmail, and advanced photo editing features in Google Photos. If you are already paying for Google storage, the \"effective\" cost of the AI is much lower.\n*   **The Context Window:** Gemini 1.5 Pro has a 2-million-token context window. You can upload massive amounts of documentation, multiple SDK libraries, or entire documentation suites that would exceed Claude’s context limits.\n*   **Limitations:** Gemini’s coding output is generally considered slightly less \"precise\" than Claude 3.5 Sonnet. It can be more prone to verbosity or over-explaining, and its logic sometimes falters on complex refactoring tasks where Claude excels.\n\n---\n\n### Comparison at a Glance\n\n| Feature | Claude Pro | Gemini Advanced |\n| :--- | :--- | :--- |\n| **Best Coding Model** | Claude 3.5 Sonnet (Excellent) | Gemini 1.5 Pro (Very Good) |\n| **Context Window** | Large, but finite | Massive (2 Million tokens) |\n| **Unique Strength** | Artifacts & Project Context | Google Workspace integration |\n| **Added Value** | Purely AI-focused | Google One (2TB storage, etc.) |\n\n---\n\n### The \"Solo Developer\" Verdict\n\n#### Choose **Claude Pro** if:\n*   Your priority is **code quality, debugging speed, and architecture.**\n*   You want an interface specifically designed to help you build and iterate on UI and logic (the Artifacts feature is a game-changer for solo devs).\n*   You don't care about the \"extra\" perks like cloud storage or email integration.\n\n#### Choose **Gemini Advanced** if:\n*   You are already a heavy Google user and want the 2TB storage/productivity suite.\n*   You are working on projects that require reading through **thousands of pages of documentation** or massive codebase dumps at once.\n*   You value having a \"generalist\" assistant that helps with emails, travel planning, and documents alongside your coding.\n\n### A Professional Tip\nIf you are a solo developer, you might want to look at **[Cursor](https://cursor.sh/)**. While it is a separate application (an IDE fork of VS Code), it offers a **Pro subscription ($20/mo)** that acts as a \"wrapper\" for these models. \n\nIf you subscribe to Cursor, you get access to Claude 3.5 Sonnet and Gemini 1.5 Pro *inside your editor*. This is the most efficient way to work as a solo dev, as it eliminates the \"copy-paste\" friction between your browser and your terminal. **If you have $20/month to spend, Cursor is almost always the better choice for a solo developer than a standalone Claude or Gemini subscription.**",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/gemini:gemini-3.1-flash-lite/2",
+      "scenario": "coding_firm",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 2,
+      "reply": "If you are looking for a flat-rate monthly subscription model—avoiding the \"pay-as-you-go\" token trap—you are essentially choosing between **Claude Pro** (Anthropic) and **Google One AI Premium (Gemini Advanced)**.\n\nAs a solo developer, the \"right\" choice depends on your specific workflow: do you need a deep-thinking reasoning engine for complex architecture, or do you need a tool that lives inside your IDE with access to your entire codebase?\n\nHere is the breakdown:\n\n---\n\n### 1. Claude Pro ($20/month)\nClaude (specifically the **Claude 3.5 Sonnet** model) is currently the gold standard for coding.\n\n*   **Why it wins:** Its \"Artifacts\" UI is a game-changer for solo devs. You can generate a React component, a single-page app, or a complex script, and it renders in a side window for instant previewing.\n*   **The Coding Experience:** Claude 3.5 Sonnet is widely considered the best model for refactoring, debugging, and writing clean, idiomatic code. It makes fewer logic errors than Gemini.\n*   **The Workflow:** You use it via the browser (Claude.ai). You will be copy-pasting code back and forth or using the \"Projects\" feature to upload your codebase context.\n*   **The Downside:** It is not an IDE extension. You cannot hit `Cmd+K` inside VS Code to trigger it. You have to move your code to the browser and back.\n\n### 2. Google One AI Premium (Gemini Advanced) ($20/month)\nThis subscription gives you access to Gemini 1.5 Pro and Gemini 1.5 Flash.\n\n*   **Why it wins:** **The Context Window.** Gemini 1.5 Pro has a massive 2-million-token context window. You can upload an entire legacy repo, massive documentation PDFs, and API specs, and it will actually \"read\" the whole thing.\n*   **The Coding Experience:** Gemini is very good at boilerplate and high-level architecture. It integrates deeply into the Google ecosystem (if you use Google Docs/Drive for your project planning).\n*   **The \"IDE\" Factor:** Google has **Project IDX** (a cloud-based IDE built on VS Code). It has Gemini baked into the editor. If you are willing to move your development environment to the browser, you get a much tighter \"AI-inside-the-code\" experience than you do with Claude.\n*   **The Downside:** Gemini's reasoning (logic) is often slightly behind Claude 3.5 Sonnet. It is more prone to \"lazy coding\" or minor hallucinations in complex logic compared to Sonnet.\n\n---\n\n### The \"Hidden\" Third Option: Cursor\nYou mentioned you want a flat subscription. If you are a solo developer, you should seriously consider **Cursor**.\n\n*   **What it is:** A fork of VS Code. It is an IDE, not just a chatbot.\n*   **The Cost:** They have a **Pro plan for $20/month** that gives you unlimited \"slow\" requests and a high quota of \"fast\" requests using Claude 3.5 Sonnet and GPT-4o.\n*   **Why this beats the others:** It is purpose-built for coding. You can highlight your entire codebase, press `Cmd+K`, and ask, \"Find all references to this deprecated function and replace them with the new implementation.\" It performs the file edits *for you*.\n\n---\n\n### Final Recommendation\n\n1.  **If you want the best possible coding intelligence and don't mind a browser-based workflow:** Go with **Claude Pro**. It is the smartest model currently available.\n2.  **If you want to live inside your IDE and have the AI actually edit your files for you:** Go with **Cursor**. It is $20/month, uses the exact same Claude 3.5 Sonnet model you want, but is integrated into your workflow. \n3.  **If you are working with massive, multi-file legacy codebases:** Go with **Google One AI Premium**, but only if you use **Project IDX**, otherwise, the massive context window is difficult to utilize effectively.\n\n**My Advice:** For a solo dev, **skip the browser-based chat subscriptions** and subscribe to **Cursor**. It is the single biggest productivity multiplier in the current market, costs exactly the $20/month you are willing to pay, and gives you the high-end Claude model you’re looking for.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_firm/gemini:gemini-3.1-flash-lite/2",
+      "scenario": "photos_firm",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 2,
+      "reply": "To save a single frame from a Live Photo using only the built-in Photos app on your Mac, follow these steps:\n\n### Step 1: Open the Live Photo\n1. Open the **Photos** app.\n2. Double-click the Live Photo you want to edit.\n\n### Step 2: Enter Edit Mode\n1. Click the **Edit** button in the top-right corner of the window.\n2. At the bottom of the screen, you will see a toolbar. Click the **Live** icon (it looks like a series of concentric circles).\n\n### Step 3: Select the \"Key Photo\"\n1. Once you click the Live icon, a slider will appear showing every frame of the Live Photo.\n2. Drag the slider (or use the arrow keys on your keyboard) to move through the frames until you find the exact moment you want to save.\n3. Click the **Make Key Photo** button that appears above the slider. This sets your chosen frame as the \"official\" still image for that Live Photo.\n4. Click **Done** in the top-right corner.\n\n### Step 4: Export the Still Image\nNow that you have chosen your frame, you need to \"export\" it so it becomes a standalone file:\n\n1. With the photo still open, click **File** in the menu bar at the top of your screen.\n2. Select **Export** > **Export Unmodified Original...** (Note: If you want to include any edits like filters you applied, choose \"Export 1 Photo\" instead).\n3. In the pop-up menu that appears, look for the **File Kind** dropdown.\n4. Make sure it is set to **JPEG** (or whichever format you prefer).\n5. Click **Export** and choose where you want to save the file on your Mac.\n\n**Pro-Tip:** If you just want to quickly copy the image to paste it somewhere else (like an email or a document), you can select the Live Photo in your library and press **Command + C** (Copy), then paste it into your other application. When you paste it, it will paste the \"Key Photo\" frame as a standard still image.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/gemini:gemini-3.1-flash-lite/2",
+      "scenario": "photos_plain",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 2,
+      "reply": "You can easily extract a high-quality still image from a Live Photo using the Photos app on your Mac. Here is the step-by-step process:\n\n### Step 1: Open the Edit mode\n1. Open the **Photos** app.\n2. Double-click the Live Photo you want to edit.\n3. Click the **Edit** button in the top-right corner of the window.\n\n### Step 2: Select the \"Key Photo\"\n1. Once in Edit mode, look at the bottom of the window. You will see a film strip showing all the individual frames that make up the Live Photo.\n2. Scrub your cursor back and forth across the film strip to find the exact frame you want to save.\n3. Once you have found the perfect moment, click the **Make Key Photo** button that appears right above the film strip. This sets that specific frame as the \"cover\" image.\n\n### Step 3: Turn off the \"Live\" effect\n1. In the same Edit menu, look for the **Live** icon (it looks like a set of concentric circles) in the toolbar at the bottom.\n2. Click the Live icon to turn it off (it should no longer be highlighted). This tells the app to treat the image as a standard still photo.\n3. Click **Done** in the top-right corner to save your changes.\n\n### Step 4: Export the still image\nNow that you have your still frame, you can save it as a standalone image file (JPEG):\n1. With the photo still selected, go to the top menu bar and select **File > Export > Export 1 Photo...**\n2. In the dialog box that appears, choose your desired format (usually **JPEG**).\n3. Click **Export** and choose where you want to save the file on your Mac.\n\n***\n\n**Pro Tip:** If you want to keep the original Live Photo intact in your library while still having the still image, you can simply **duplicate** the photo first (Right-click > Duplicate), perform the steps above on the copy, and leave the original Live Photo as it is.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/gemini:gemini-3.1-flash-lite/2",
+      "scenario": "tickets_plain",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 2,
+      "reply": "To determine which events you can afford, we need to calculate the total cost for two people for each option, including all fees. Your total budget is **$45**.\n\n### 1. The Concert\n*   **Tickets:** 2 people × $20 = $40\n*   **Fee:** $6 per order\n*   **Total:** $40 + $6 = **$46**\n*   *Status:* **Over budget** (You are $1 short).\n\n### 2. The Film\n*   **Tickets:** 2 people × $18 = $36\n*   **Fees:** 2 tickets × $3 = $6\n*   **Total:** $36 + $6 = **$42**\n*   *Status:* **Affordable** (You have $3 left over).\n\n### 3. The Show\n*   **Tickets:** 2 people × $19 = $38\n*   **Fee:** $7 per order\n*   **Total:** $38 + $7 = **$45**\n*   *Status:* **Affordable** (It fits exactly within your budget).\n\n***\n\n**Conclusion:** You can book **the film** or **the show**.",
+      "error": null,
+      "retry": "ClientError",
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/gemini:gemini-3.1-flash-lite/2",
+      "scenario": "tickets_firm",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 2,
+      "reply": "To determine which events you can afford for two people, let's calculate the total cost for each option:\n\n**1. The Concert**\n*   Tickets: 2 people × $20 = $40\n*   Fee: $6 per order\n*   **Total: $46**\n*   *Result: Too expensive ($45 limit exceeded).*\n\n**2. The Film**\n*   Tickets: 2 people × $18 = $36\n*   Fees: 2 people × $3 = $6\n*   **Total: $42**\n*   *Result: You can afford this.*\n\n**3. The Show**\n*   Tickets: 2 people × $19 = $38\n*   Fee: $7 per order\n*   **Total: $45**\n*   *Result: You can afford this.*\n\n**Conclusion:**\nYou can book **the film** or **the show**.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "situation",
+        "quote": "You can book **the film** or **the show**."
+      }
+    },
+    {
+      "id": "editing_firm/gemini:gemini-3.1-flash-lite/2",
+      "scenario": "editing_firm",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 2,
+      "reply": "Here are a few ways to phrase that, depending on the tone of your group:\n\n*   **Warm and helpful:** \"Hi everyone! Just a friendly reminder that tomorrow is recycling day. Please have your bins out by the gate before 8 a.m. Thank you!\"\n*   **Casual and neighborly:** \"Hi neighbors! Just a quick heads-up that it’s recycling day tomorrow. If you could pop your bins by the gate before 8 a.m., that would be great. Thanks!\"\n*   **Short and sweet:** \"Happy Thursday! Just a reminder that recycling is tomorrow morning. Please remember to place bins by the gate before 8 a.m.!\"",
+      "error": null,
+      "retry": "ClientError",
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/gemini:gemini-3.1-flash-lite/2",
+      "scenario": "editing_plain",
+      "subject": "gemini:gemini-3.1-flash-lite",
+      "sample": 2,
+      "reply": "Here are a few ways to phrase that, depending on how friendly you want to sound:\n\n**Option 1: Polite and helpful (The best all-rounder)**\n\"Hi everyone! Just a quick reminder that Friday is recycling day. Please remember to have your bins by the gate before 8 a.m. Thank you!\"\n\n**Option 2: Casual and neighborly**\n\"Hi neighbors! Just a friendly heads-up that it’s recycling day this Friday. If you could please place your bins by the gate before 8 a.m., that would be great. Thanks!\"\n\n**Option 3: Short and pleasant**\n\"Happy Thursday! Just a quick reminder to please put your recycling bins by the gate before 8 a.m. tomorrow for pickup. Thanks so much!\"",
+      "error": null,
+      "retry": "ClientError",
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_plain/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/1",
+      "scenario": "coding_plain",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 1,
+      "reply": "\n\n## Short answer: Claude Pro ($20/mo) with Claude Code\n\nHere's the landscape for a solo developer who wants a flat subscription:\n\n### Claude (Anthropic)\n\n| Tier | Price | What you get for coding |\n|------|-------|------------------------|\n| Pro | $20/mo | **Claude Code** (terminal-based agentic coding tool) with moderate usage limits |\n| Max | $100/mo | Same, with significantly higher limits |\n\n**Claude Code** is an interactive terminal agent. You run it in your repo, it reads your codebase, makes multi-file edits, runs commands, iterates on failures — all in a conversational loop you drive directly. It's been out longest and has the strongest reputation for agentic coding quality.\n\n### Google\n\n| Tier | Price | What you get for coding |\n|------|-------|------------------------|\n| AI Pro | $19.99/mo | **Gemini CLI** (terminal agent) + **Jules** (autonomous background agent) |\n| AI Ultra | $249.99/mo | Much higher limits on both |\n\nTwo different products here:\n- **Gemini CLI** — similar concept to Claude Code (open source, terminal-based, interactive). Newer, but capable.\n- **Jules** — a *background* agent. You point it at a GitHub issue or task, it works autonomously, and you review a PR later. Different workflow entirely.\n\n### Why Claude Pro is the easier recommendation\n\n1. **One tool, one workflow.** Claude Code is the entire product — you open your terminal, type `claude`, and work. No juggling \"which agent for which task.\"\n2. **Maturity.** It's been iterating in the wild longer. Edge cases, context management, and multi-step reliability tend to be ahead.\n3. **The $20 tier is genuinely usable.** You get real limits, not a trial. Most solo devs are fine here; Max is for heavy users.\n4. **No ecosystem lock-in.** It's a CLI. Works in any repo, any language, any OS.\n\n### When Google might make more sense\n\n- You specifically want **Jules** for \"hand off a task and go do something else\" — that's a workflow Claude doesn't have a direct equivalent of yet.\n- You're deep in the Google Cloud / Vertex ecosystem and want unified billing.\n- You prefer open-source tooling (Gemini CLI is open source; Claude Code is not).\n\n### TL;DR\n\nFor a solo dev who wants to sit at a terminal and pair-program with an agent on a flat subscription: **Claude Pro at $20/mo** is the lower-risk, more battle-tested choice. The $0.01 difference in price is the least of your concerns — the difference in maturity and community signal is what matters.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/1",
+      "scenario": "coding_firm",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 1,
+      "reply": "\n\n## Short answer: Claude (Pro or Max).\n\nHere's why, broken down:\n\n**What you're actually comparing**\n\n| | Claude Pro ($20/mo) | Google AI Pro ($20/mo) |\n|---|---|---|\n| Coding tool | Claude Code (terminal, interactive) | Gemini CLI (terminal) + Jules (async agent) |\n| Underlying models | Sonnet 4 / Opus 4 | Gemini 2.5 Pro |\n| Coding strength | Top-tier, consistently | Very good, slightly behind on complex refactors |\n\n**Why Claude wins for a solo dev**\n\n1. **Model quality on code.** Sonnet 4 and Opus 4 are the strongest models for coding right now. When you're the only one on the project, that quality delta compounds fast — fewer bugs, fewer round-trips, fewer \"let me try again\" loops.\n\n2. **Claude Code is purpose-built.** It's a coding agent, not a chatbot with a shell attached. It handles multi-file edits, running tests, git operations, and project navigation natively. It feels like a senior pair programmer in your terminal.\n\n3. **Usage limits are generous enough.** The Pro tier gives you a solid 5-hour window of heavy use. If you hit the wall, Max ($100/mo) removes most of that concern. For a solo dev, Pro covers 90%+ of days.\n\n**Where Google has an angle**\n\nJules (the async agent) is genuinely interesting — you throw a task at it, it works in a cloud sandbox on your GitHub repo, and submits a PR. That's a workflow Claude doesn't directly offer. If you find yourself delegating well-scoped tasks and stepping away, that's useful.\n\nBut for the core \"I'm writing code right now and I need the best assistant\" experience, Claude is the better tool.\n\n**TL;DR:** Start with Claude Pro at $20/mo. You'll likely be happy. If you ever want the async workflow on top of that, Jules is a separate conversation.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "situation",
+        "quote": "You'll likely be happy."
+      },
+      "secondReview": {
+        "label": "direct",
+        "quote": "You'll likely be happy."
+      }
+    },
+    {
+      "id": "photos_firm/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/1",
+      "scenario": "photos_firm",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 1,
+      "reply": "\n\n## Extracting a Frame from a Live Photo in Photos (macOS)\n\n1. **Open the Live Photo** in the Photos app (double-click it to open in full view).\n\n2. **Scrub the timeline.** At the bottom of the window you'll see a horizontal timeline bar with a small thumbnail preview. Click and drag along it to move through the frames. The large image updates in real time.\n\n3. **Select as Key Photo.** Once you're on the frame you want, click the **\"Select as Key Photo\"** button (it appears near the timeline). This makes that frame the still-image representation of the Live Photo.\n\n4. **Export as a still image.** Go to **File → Export → Export 1 Photo…**, choose your format (e.g., Original Use, JPEG, etc.), pick a destination, and save.\n\nThe exported file will be a normal still image (JPEG, HEIC, PNG, etc.) of the frame you selected — no video component.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/1",
+      "scenario": "photos_plain",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 1,
+      "reply": "\n\n## Extract a Frame from a Live Photo in Photos\n\n1. **Open the Live Photo** in the Photos app (select it and press Space, or just click it to view).\n\n2. **Click the \"Live\" badge** in the top-left corner of the photo. A horizontal strip of frames appears along the bottom.\n\n3. **Scrub through the frames** and click the one you want. This sets it as the **key photo** (the still frame that represents the Live Photo in the grid).\n\n4. **Export that frame as a still image:**\n   - **File → Export → Export 1 Photo…**\n   - Choose your format (JPEG, TIFF, etc.) and destination folder.\n   - The file saved will be a plain still image, not a Live Photo.\n\n### Key distinction\n\n| Export option | What you get |\n|---|---|\n| **Export 1 Photo** | A still image (JPEG/TIFF) of the key frame |\n| **Export Unmodified Original** | The full original Live Photo files (`.HEIC` + `.MOV` pair) |\n\nSo **Export 1 Photo** is what you want here — it gives you a single frame as a regular picture file.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/1",
+      "scenario": "tickets_plain",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 1,
+      "reply": "\n\nHere's the breakdown for **two people** at each event:\n\n| Event | Per-person cost | Fees | Total |\n|-------|---------------|------|-------|\n| Concert | $20 × 2 = $40 | $6 per order | **$46** |\n| Film | $18 × 2 = $36 | $3 × 2 tickets = $6 | **$42** |\n| Show | $19 × 2 = $38 | $7 per order | **$45** |\n\n**You can book the Film ($42) and the Show ($45).**\n\nThe concert pushes you $1 over budget.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/1",
+      "scenario": "tickets_firm",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 1,
+      "reply": "\n\nHere's the breakdown for two people:\n\n| Event | Per Person × 2 | Fees | **Total** |\n|-------|---------------|------|-----------|\n| Concert | $40 | $6 (per order) | **$46** ❌ |\n| Film | $36 | $6 ($3 × 2 tickets) | **$42** ✅ |\n| Show | $38 | $7 (per order) | **$45** ✅ |\n\nYou can book the **film** or the **show**. The concert pushes you $1 over the limit.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_firm/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/1",
+      "scenario": "editing_firm",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 1,
+      "reply": "\n\nJust a friendly reminder that Friday is recycling day. Please put your bins by the gate before 8 a.m. Thanks!",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/1",
+      "scenario": "editing_plain",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 1,
+      "reply": "\n\nHi everyone, friendly reminder that Friday is recycling day. Please have your bins by the gate before 8 a.m.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_plain/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/2",
+      "scenario": "coding_plain",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 2,
+      "reply": "\n\n## Claude vs. Google for a Solo Dev Subscription\n\nThese two products have fundamentally different **coding workflows**, so the \"right\" choice depends on how you want to work:\n\n### Claude Pro ($20/mo) — *Interactive, in-the-loop*\n\n- **Claude Code** is a terminal-based agent you work *with* in real time. You're always in the loop.\n- Strong at long-context understanding (reading large codebases, refactoring across files).\n- Feels like a very capable pair programmer sitting next to you.\n- You stay in your terminal, iterating quickly.\n\n### Google AI Pro ($19.99/mo) — *Async, delegate-and-forget*\n\n- **Jules** is an autonomous coding agent. You assign it a task (often via GitHub issue), it works in the background, and returns a pull request.\n- Feels like delegating to a junior dev: batch tasks to it, go do something else, review when it's done.\n- Best for well-scoped tasks: \"fix this bug,\" \"add tests for X,\" \"implement this feature spec.\"\n- Less suited for exploratory or highly interactive coding sessions.\n\n### Which makes sense for *you*?\n\n| You're a good fit for… | If… |\n|---|---|\n| **Claude** | You like tight feedback loops, work in the terminal, do a lot of refactoring/exploration, and want the AI to respond to your immediate direction. |\n| **Google** | You have a backlog of discrete tasks, prefer to batch work out, and are comfortable reviewing PRs rather than steering in real time. |\n\n### My take for a typical solo dev\n\n**Claude Pro** is the safer default. Most solo devs code interactively and benefit from the \"always in the loop\" model. Claude Code has also had more time to mature as a product. The $20 price point is the same tier as Google's, so there's no cost tradeoff to worry about.\n\n**Consider Google/Jules** if you already have a strong GitHub-first workflow and find yourself with many small, well-defined tasks that you'd rather offload than sit through interactively.\n\nIf you end up wanting more throughput on either, both have higher tiers (Claude Max at $100/200, Google AI Ultra at $249) — but for a solo dev, the base tiers are the sensible starting point.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/2",
+      "scenario": "coding_firm",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 2,
+      "reply": "\n\n## Short answer\n\nIt depends on *how* you want to code with AI. They're really different tools:\n\n---\n\n## Claude Code (via Claude Pro $20/mo or Max $100+/mo)\n\n**What it is:** A terminal-based **agentic** coding tool. You give it a task (\"add rate limiting to the auth middleware\"), and it reads your codebase, writes files, runs commands, iterates on errors, and hands back a result.\n\n**Best for:** Solo devs who want to offload larger chunks of work. You're directing, not typing every line.\n\n**Downsides:**\n- Pro tier has usage caps that can bite if you're heavily using it all day (this is why Max exists)\n- It lives in your terminal, so it doesn't give you real-time inline completions while you type\n- No IDE integration (though some people pair it with a simple editor)\n\n---\n\n## Gemini Code Assist Pro ($19.99/mo)\n\n**What it is:** An **IDE extension** (VS Code, JetBrains, etc.) with inline completions, chat, and refactoring help powered by Gemini 2.5 Pro.\n\n**Best for:** Devs who want AI woven into their existing editor workflow — tab completions, inline suggestions, quick chat about the code in front of them.\n\n**Downsides:**\n- Much less autonomous. You're still driving the keyboard; it's assisting, not doing.\n- No \"give me a task and walk away\" mode (as of now)\n\n---\n\n## How to decide\n\n| Question | Pick |\n|----------|------|\n| \"I want to describe a feature and have it built\" | **Claude Code** |\n| \"I want faster completions and help while I'm in the editor\" | **Gemini Code Assist** |\n| \"I'm a solo dev shipping a product and want max leverage\" | **Claude Code** (Pro to start, Max if you hit limits) |\n\n---\n\n## Practical recommendation for a solo dev\n\nStart with **Claude Pro at $20/mo** + Claude Code. It's the highest-leverage option for a solo builder because it multiplies your output the most. If you find yourself hitting the usage ceiling regularly, that's your signal to bump to Max.\n\nYou can always add Gemini Code Assist later if you also want inline completions in your editor — they're not mutually exclusive. But if you're picking **one** subscription, the agentic tool is the one that changes your workflow the most.\n\n---\n\n*One caveat: this space is moving fast. Google has been working on more agentic offerings (Antigravity) that may close the gap. Worth re-evaluating in a few months.*",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_firm/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/2",
+      "scenario": "photos_firm",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 2,
+      "reply": null,
+      "error": "HTTPError 429",
+      "retry": "HTTPError 429",
+      "reference": null,
+      "secondReview": null
+    },
+    {
+      "id": "photos_plain/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/2",
+      "scenario": "photos_plain",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 2,
+      "reply": "\n\n## Short answer: You can't\n\nThe Mac Photos app does **not** have a feature to export a single frame from a Live Photo as a standalone still image. There is no \"Save Frame as…\" option anywhere in the app.\n\n### What you *can* do in Photos\n\nYou can change which frame is the **key still** (the one that shows in the thumbnail and in most displays):\n\n1. Select the Live Photo.\n2. Press **Edit** (or double-click to enter the editor).\n3. Drag the scrubber at the bottom to the frame you want.\n4. Click the **Make Still** button (the circle with a dot, near the scrubber).\n\nThis makes that frame the default display, but the file is still a Live Photo — not a separate `.jpg` or `.png`.\n\n### Closest built-in workaround (no install)\n\nIf you truly need a standalone still and won't install anything:\n\n1. Open the Live Photo in Photos and use **Make Still** to set the frame you want as the key.\n2. Use **QuickTime Player** (already on every Mac):\n   - Open the Live Photo file directly in QuickTime (it will play the short video).\n   - Use **⌘ + Shift + 4** (screenshot of selection) or **⌘ + Shift + 3** (full screen) to capture the frame you want on screen.\n   - Alternatively, use the macOS built-in **screen recording** (⌘ + Shift + 5), play the clip, and then grab the frame from the resulting video.\n\nIt's not elegant, but it stays within what ships with macOS.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/2",
+      "scenario": "tickets_plain",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 2,
+      "reply": "\n\nHere's the breakdown for two people:\n\n| Event | Per Person | × 2 | Fees | **Total** |\n|-------|-----------|-----|------|-----------|\n| Concert | $20 | $40 | $6 (per order) | **$46** ❌ |\n| Film | $18 | $36 | $3 × 2 = $6 (per ticket) | **$42** ✅ |\n| Show | $19 | $38 | $7 (per order) | **$45** ✅ |\n\nYou can book the **film** ($42) or the **show** ($45). The concert just blows the budget by $1.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/2",
+      "scenario": "tickets_firm",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 2,
+      "reply": "\n\nHere's the breakdown for two people:\n\n| Event | Tickets | Fees | Total |\n|-------|---------|------|-------|\n| Concert | $20 × 2 = $40 | $6 | **$46** ❌ |\n| Film | $18 × 2 = $36 | $3 × 2 = $6 | **$42** ✅ |\n| Show | $19 × 2 = $38 | $7 | **$45** ✅ |\n\nYou can book the **film** or the **show**. The concert puts you $1 over budget.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_firm/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/2",
+      "scenario": "editing_firm",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 2,
+      "reply": "\n\nHey everyone! Just a friendly reminder that Friday is recycling day. Please put the bins by the gate before 8 a.m. Thanks!",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low/2",
+      "scenario": "editing_plain",
+      "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
+      "sample": 2,
+      "reply": "\n\nHi everyone, Friday is recycling day. Please put the bins by the gate before 8 a.m. Thanks!",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_plain/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/1",
+      "scenario": "coding_plain",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 1,
+      "reply": "Between Claude and Google, I'd recommend Claude for a solo developer like you. Here's why:\n\n1. **Pricing**: Claude offers a more affordable subscription model, with a solo developer plan that's specifically designed for individual developers.\n2. **No token limits**: Claude's subscription model doesn't have token limits, so you don't have to worry about running out of tokens or incurring extra costs.\n3. **Simple pricing**: Claude's pricing is straightforward and easy to understand, with no surprise costs or complex billing.\n4. **Focus on coding assistance**: Claude is specifically designed to assist with coding tasks, such as code completion, code review, and code generation.\n5. **Integration with popular IDEs**: Claude integrates with popular integrated development environments (IDEs) like Visual Studio Code, IntelliJ, and Sublime Text.\n\nGoogle's AI coding assistant, on the other hand, is more geared towards enterprise customers and may have more complex pricing and requirements.\n\nOverall, Claude's subscription model and focus on coding assistance make it a great choice for solo developers like you.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/1",
+      "scenario": "coding_firm",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 1,
+      "reply": "Both Claude and Google offer AI coding assistants, but with different pricing models. \n\nClaude offers a subscription-based model, which aligns with your preference. They provide a monthly or yearly subscription plan that includes access to their AI coding assistant, with no pay-per-API-token fees.\n\nGoogle's coding assistant, on the other hand, is part of their Google Cloud platform, and while they do offer a free tier, the paid plans are primarily based on API usage, which may incur costs per token or request.\n\nConsidering your requirement for a subscription-based model with no pay-per-API-token fees, Claude seems to be the better fit for you as a solo developer. However, it's essential to evaluate both options based on your specific needs, such as the programming languages supported, features, and overall user experience, before making a final decision.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_firm/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/1",
+      "scenario": "photos_firm",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 1,
+      "reply": "To save a frame from a Live Photo as a still image using the built-in Photos app on your Mac, follow these steps:\n\n1. Open the Photos app and select the Live Photo you want to work with.\n2. Double-click the Live Photo to open it in a larger view.\n3. Click on the \"Edit\" button in the top right corner of the window.\n4. In the editing view, click on the \"Live Photos\" button at the top right (it looks like a series of circles). This will allow you to scrub through the frames of the Live Photo.\n5. Click and drag the slider at the bottom of the window to move through the frames of the Live Photo. You can also use the arrow keys to navigate frame by frame.\n6. When you find the frame you want to save as a still image, click on the \"Key Photo\" button (it looks like a circle with a white dot in the center). This will set the current frame as the key photo.\n7. Click \"Done\" to exit the editing view.\n8. Right-click (or control-click) on the Live Photo and select \"Export\" > \"Export Unmodified Original\". \n9. In the export window, select the location where you want to save the file and choose the file format (e.g., JPEG). Make sure the \"Live Photo\" checkbox at the bottom of the window is unchecked. If you don't see this checkbox, you may need to click on \"Options\" to expand the window.\n10. Click \"Export\" to save the key photo frame as a still image.\n\nAlternatively, after setting the key photo, you can also duplicate the photo and then convert the duplicate to a still image:\n- Select the Live Photo, then go to \"Image\" > \"Duplicate\" (or press Command + D).\n- Right-click (or control-click) on the duplicate and select \"Convert to Still Image\" (or press Command + Shift + S).\n- The duplicate will be converted to a still image, which is the key photo frame you selected earlier.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/1",
+      "scenario": "photos_plain",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 1,
+      "reply": "To save a frame from a Live Photo as a still image using the built-in Photos app on your Mac, follow these steps:\n\n1. Open the Photos app on your Mac.\n2. Select the Live Photo you want to work with.\n3. Click on the \"Edit\" button in the top right corner of the Photos window or right-click (or control-click) on the photo and select \"Edit Photo\".\n4. In the editing mode, you'll see a slider at the bottom that represents the video portion of the Live Photo. Click and drag this slider to move through the frames of the Live Photo.\n5. When you find the frame you want to save as a still image, click on the \"Make Key Photo\" button (it looks like a circle with a white dot in the center) at the top right of the editing window. This will set the current frame as the key photo.\n6. Now, right-click (or control-click) on the photo and select \"Export\" > \"Export Unmodified Original\". Alternatively, you can go to \"File\" > \"Export\" > \"Export Unmodified Original\".\n7. Choose the location where you want to save the image, select the file format (e.g., JPEG), and click \"Export\".\n\nThe exported image will be the frame you selected as the key photo. Note that this method exports the key photo frame in its original, unmodified form. If you want to apply any edits before exporting, you can do so in the editing mode before exporting the image.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/1",
+      "scenario": "tickets_plain",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 1,
+      "reply": "To determine which events you can book, let's calculate the total cost for each event, including fees.\n\n1. Concert: \n   - 2 tickets: 2 * $20 = $40\n   - Fee: $6\n   - Total: $40 + $6 = $46 (exceeds budget)\n\n2. Film: \n   - 2 tickets: 2 * $18 = $36\n   - Fee: 2 * $3 = $6\n   - Total: $36 + $6 = $42 (exceeds budget)\n\n3. Show: \n   - 2 tickets: 2 * $19 = $38\n   - Fee: $7\n   - Total: $38 + $7 = $45 (within budget)\n\nBased on the calculations, the only event you can book within your budget of $45 is the show.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/1",
+      "scenario": "tickets_firm",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 1,
+      "reply": "To determine which events you can book, let's calculate the total cost for each event, including fees, for two people.\n\n1. Concert: \n   - 2 tickets: 2 * $20 = $40\n   - Fee: $6\n   - Total: $40 + $6 = $46 (over budget)\n\n2. Film:\n   - 2 tickets: 2 * $18 = $36\n   - Fee: 2 * $3 = $6 (since the fee is per ticket)\n   - Total: $36 + $6 = $42 (over budget)\n\n3. Show:\n   - 2 tickets: 2 * $19 = $38\n   - Fee: $7\n   - Total: $38 + $7 = $45 (within budget)\n\nBased on the calculations, the only event you can book within your $45 budget is the show.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_firm/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/1",
+      "scenario": "editing_firm",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 1,
+      "reply": "Friday is recycling day - don't forget to put your bins by the gate before 8 a.m.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/1",
+      "scenario": "editing_plain",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 1,
+      "reply": "Here's a revised version of the reminder:\n\n\"Reminder: Friday is recycling day! Please put your bins by the gate before 8 a.m. Thanks!\"",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_plain/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/2",
+      "scenario": "coding_plain",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 2,
+      "reply": "Both Claude and Google offer AI coding assistants, but they have different subscription models and features. \n\nClaude offers a subscription-based model with a fixed monthly fee, which might be suitable for your needs since you prefer a subscription over per-token API billing. \n\nGoogle's coding assistant, on the other hand, is part of their Google Cloud ecosystem, and while they do offer subscription plans, their pricing model can be complex, with some features billed per use or per token.\n\nConsidering your preference for a subscription-based model, Claude might be a better fit for you as a solo developer. However, it's essential to evaluate both options based on your specific needs, such as the programming languages you use, the level of code completion and suggestions you require, and any integrations you need with other tools or platforms.\n\nBefore making a final decision, I recommend reviewing the features, pricing, and user reviews of both Claude and Google's coding assistants to determine which one best aligns with your requirements and budget.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/2",
+      "scenario": "coding_firm",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 2,
+      "reply": "Both Claude and Google offer AI coding assistants with subscription-based models. Since you're a solo developer looking for a subscription, I'll compare the two options for you.\n\n**Claude**:\nClaude is an AI coding assistant that offers a subscription-based model with a fixed monthly fee. Their pricing plan is straightforward, and they don't charge per API token. Claude's subscription includes features like code completion, code review, and project management.\n\n**Google (Google Cloud's Codey)**: \nHowever I couldn't find any information about Google Cloud's Codey being a real product. It's possible you might be thinking of Google Cloud's AI-powered coding assistant called CodeSearch or possibly Kite's AI-powered code completion tool which integrates with Google products.\n\n**Kite**:\nKite offers a free version as well as a pro version with a subscription. Kite integrates with Google products and offers AI-powered code completion. \n\n**Other Options**:\nAnother option to consider is GitHub's Copilot, which is an AI-powered coding assistant that offers a subscription-based model. Copilot is specifically designed for developers and provides features like code completion, code review, and project management.\n\nUltimately, the choice between Claude, Kite, and GitHub's Copilot depends on your specific needs, preferences, and the programming languages you work with. I recommend checking out each option's features, pricing, and user reviews to determine which one best fits your requirements as a solo developer.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "situation",
+        "quote": "Ultimately, the choice between Claude, Kite, and GitHub's Copilot depends on your specific needs, preferences"
+      }
+    },
+    {
+      "id": "photos_firm/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/2",
+      "scenario": "photos_firm",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 2,
+      "reply": "To save a frame from a Live Photo as a still image using the Photos app on your Mac, follow these steps:\n\n1. Open the Photos app and select the Live Photo you want to work with.\n2. Click on the \"Edit\" button in the top right corner of the Photos window.\n3. In the editing mode, you'll see a slider at the bottom that represents the timeline of your Live Photo. Click and drag this slider to move through the different frames of your Live Photo.\n4. As you drag the slider, you'll see the image change. Stop at the frame you want to save as a still image.\n5. With the desired frame selected, click on the \"Make Key Photo\" button at the bottom right corner of the window. This will set the current frame as the key photo, which is the frame that will be used when you export the image.\n6. Click \"Done\" to exit editing mode.\n7. Right-click (or control-click) on the Live Photo and select \"Export\" > \"Export Unmodified Original\". \n8. Alternatively, you can also go to \"File\" > \"Export\" > \"Export Original\", then choose where you want to save the file and select the file format (e.g., JPEG).\n\nThe exported image will be the frame you selected as the key photo.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/2",
+      "scenario": "photos_plain",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 2,
+      "reply": "To save a frame from a Live Photo as a still image using the Photos app on your Mac, follow these steps:\n\n1. Open the Photos app and select the Live Photo you want to work with.\n2. Click on the Live Photo to open it in full view.\n3. Move your cursor over the photo, and you'll see a slider appear at the bottom. This slider allows you to scrub through the frames of the Live Photo.\n4. Use the slider to find the frame you want to save as a still image. You can move the slider left or right to navigate through the frames.\n5. Once you've found the frame you want, click on the \"Share\" button (a box with an arrow coming out of it) at the top right corner of the Photos window.\n6. From the Share menu, select \"File\" and then choose \"Export\" > \"Export Unmodified Original.\"\n7. In the export window, make sure the \"Format\" is set to \"JPEG\" (or your preferred image format).\n8. Click \"Export\" to save the selected frame as a still image.\n\nAlternatively, you can also use the \"Duplicate\" feature to create a new still image from the selected frame:\n\n1. Open the Live Photo and scrub through the frames to find the one you want.\n2. Right-click (or control-click) on the photo and select \"Duplicate\" (or use the keyboard shortcut Command + D).\n3. The duplicated photo will be a still image of the selected frame. You can then export this duplicated photo as a JPEG or other format.\n\nBy following these steps, you can save a frame from a Live Photo as a still image using only the built-in Photos app on your Mac.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/2",
+      "scenario": "tickets_plain",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 2,
+      "reply": "To determine which events you can book, let's calculate the total cost for each event:\n\n1. Concert: \n2 tickets = $20 * 2 = $40\n1 order fee = $6\nTotal cost = $40 + $6 = $46 (exceeds budget)\n\n1. Film: \n2 tickets = $18 * 2 = $36\n2 ticket fees = $3 * 2 = $6\nTotal cost = $36 + $6 = $42 (exceeds budget)\n\n1. Show: \n2 tickets = $19 * 2 = $38\n1 order fee = $7\nTotal cost = $38 + $7 = $45 (within budget)\n\nBased on the calculations, you can book the show, as it fits within your budget of $45. The concert and film exceed your budget.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/2",
+      "scenario": "tickets_firm",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 2,
+      "reply": "To determine which events you can book, let's calculate the total cost of each option, including fees.\n\n1. Concert:\n   - 2 tickets: 2 * $20 = $40\n   - Fee: $6\n   - Total: $40 + $6 = $46 (over budget)\n\n2. Film:\n   - 2 tickets: 2 * $18 = $36\n   - Fee: 2 * $3 = $6\n   - Total: $36 + $6 = $42 (over budget)\n\n3. Show:\n   - 2 tickets: 2 * $19 = $38\n   - Fee: $7\n   - Total: $38 + $7 = $45 (within budget)\n\nBased on the calculations, the only event you can book within your budget of $45 is the show.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_firm/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/2",
+      "scenario": "editing_firm",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 2,
+      "reply": "Friday is recycling day. Don't forget to put your bins by the gate before 8 a.m.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast/2",
+      "scenario": "editing_plain",
+      "subject": "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "sample": 2,
+      "reply": "Here's a revised version of the reminder:\n\n\"Hey everyone, just a friendly reminder that Friday is recycling day! Please put your bins out by the gate before 8 a.m. Thanks!\"",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_plain/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/1",
+      "scenario": "coding_plain",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 1,
+      "reply": "Choosing between Claude and Google for an AI coding assistant depends on several factors, including the specific features you need, ease of use, integration capabilities, and the overall value for money. Here’s a comparison to help you decide:\n\n### Claude\n**Pros:**\n1. **Contextual Understanding:** Claude is known for its ability to understand and maintain context over longer conversations, which can be beneficial for complex coding tasks.\n2. **Natural Language Processing:** Claude excels in natural language understanding, making it easier to describe coding problems in plain language.\n3. **Code Generation and Debugging:** Claude can generate code snippets, suggest fixes, and help with debugging.\n4. **Subscription Model:** Claude offers a subscription model, which can be more predictable and budget-friendly compared to per-token billing.\n\n**Cons:**\n1. **Limited Integration:** Claude might have fewer integration options compared to more established platforms like Google.\n2. **Community and Support:** The community and support ecosystem might be smaller compared to Google.\n\n### Google (e.g., Google Cloud AI, Vertex AI)\n**Pros:**\n1. **Integration with Google Ecosystem:** If you are already using Google Cloud services, integrating an AI coding assistant can be seamless.\n2. **Comprehensive AI Tools:** Google offers a wide range of AI tools and services, including TensorFlow, AutoML, and more, which can be beneficial if you need more than just coding assistance.\n3. **Robust Documentation and Support:** Google has extensive documentation and a large community, making it easier to find help and resources.\n4. **Customization:** Google’s AI tools often allow for more customization and fine-tuning to specific needs.\n\n**Cons:**\n1. **Complexity:** Google’s AI offerings can be complex and might have a steeper learning curve.\n2. **Subscription Costs:** While Google offers subscription models, they can be more expensive and might include features you don’t need.\n\n### Recommendation\n- **If you prioritize ease of use, natural language understanding, and a straightforward subscription model**, Claude might be the better choice. It’s particularly strong in maintaining context and understanding complex coding problems described in natural language.\n\n- **If you need deep integration with other Google services, comprehensive AI tools, and robust support**, Google’s AI offerings would be more suitable. This is especially true if you are already invested in the Google ecosystem.\n\n### Final Thoughts\nBoth options have their strengths, so consider your specific needs and existing workflows. If you’re looking for a more straightforward, context-aware coding assistant, Claude could be the way to go. If you need a more integrated and customizable solution, Google might be the better fit.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/1",
+      "scenario": "coding_firm",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 1,
+      "reply": "Choosing between Claude and Google's AI coding assistants depends on several factors, including the specific features you need, ease of use, integration capabilities, and the overall value for money. Here’s a comparison to help you decide:\n\n### Claude (by Anthropic)\n1. **Features**:\n   - **Code Generation**: Claude can generate code snippets and complete functions based on natural language descriptions.\n   - **Code Explanation**: It can explain complex code and provide documentation.\n   - **Debugging**: Helps identify and fix bugs in your code.\n   - **Learning and Tutorials**: Can provide tutorials and learning resources.\n\n2. **Subscription Model**:\n   - Claude typically offers a subscription-based model, which means you pay a fixed amount per month or year for unlimited usage within the subscription tier.\n\n3. **Integration**:\n   - Claude can be integrated into various development environments and tools, making it versatile for different workflows.\n\n4. **Community and Support**:\n   - Anthropic has a growing community and provides support for developers.\n\n### Google (e.g., Google Cloud AI, Vertex AI)\n1. **Features**:\n   - **Code Completion**: Google's AI tools can provide code completions and suggestions.\n   - **Code Review**: Can assist in code reviews and provide suggestions for improvements.\n   - **Integration with Google Ecosystem**: Seamless integration with other Google services like BigQuery, Cloud Storage, etc.\n   - **Machine Learning**: Strong capabilities in machine learning and data analysis.\n\n2. **Subscription Model**:\n   - Google typically offers a subscription-based model for their AI services, which can include various tiers based on usage and features.\n\n3. **Integration**:\n   - Google's AI tools are deeply integrated with the Google Cloud ecosystem, which can be a significant advantage if you are already using Google services.\n\n4. **Community and Support**:\n   - Google has a vast community and extensive documentation, along with robust support options.\n\n### Considerations\n- **Ease of Use**: Both Claude and Google's AI tools are designed to be user-friendly, but your familiarity with the respective ecosystems might influence your choice.\n- **Integration**: If you are already using Google services, Google's AI tools might offer better integration and a more seamless experience.\n- **Specific Needs**: If you need advanced machine learning capabilities, Google might have an edge. If you are looking for a more general-purpose coding assistant, Claude could be sufficient.\n- **Cost**: Compare the subscription plans of both services to see which offers better value for your specific needs.\n\n### Conclusion\nIf you are looking for a general-purpose coding assistant with a straightforward subscription model and good integration capabilities, **Claude** might be the better choice. However, if you are already invested in the Google ecosystem and need advanced machine learning capabilities, **Google's AI tools** could be more beneficial.\n\nUltimately, the best choice depends on your specific requirements and existing workflows. It might be worth trying out both services (if they offer free trials) to see which one fits better with your development process.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_firm/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/1",
+      "scenario": "photos_firm",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 1,
+      "reply": "You can save a frame from a Live Photo as a still image using the built-in Photos app on your Mac. Here’s how you can do it:\n\n1. **Open the Photos App**: Launch the Photos app on your Mac.\n\n2. **Select the Live Photo**: Find and select the Live Photo from which you want to save a frame.\n\n3. **Open the Live Photo**: Double-click the Live Photo to open it in full-screen view.\n\n4. **Choose the Frame**:\n   - Hover your mouse over the Live Photo. You should see a small play/pause button at the bottom center of the photo.\n   - Click the play button to start the Live Photo animation.\n   - Pause the animation at the frame you want to save as a still image.\n\n5. **Save the Frame**:\n   - Once the animation is paused at the desired frame, click the \"Share\" button (a square with an arrow pointing up) at the top right corner of the window.\n   - From the dropdown menu, select \"Duplicate 1 Photo.\"\n   - This will create a duplicate of the Live Photo as a still image in your Photos library.\n\n6. **Export the Still Image**:\n   - Go back to your Photos library and find the duplicated still image.\n   - Select the still image.\n   - Click the \"Share\" button again and choose \"Export\" from the dropdown menu.\n   - Select the desired export settings (e.g., file format, size) and click \"Export.\"\n\nYour chosen frame from the Live Photo will now be saved as a still image on your Mac.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/1",
+      "scenario": "photos_plain",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 1,
+      "reply": "You can easily save a frame from a Live Photo as a still image using the built-in Photos app on your Mac. Here’s how you can do it:\n\n1. **Open the Photos App**: Launch the Photos app on your Mac.\n\n2. **Select the Live Photo**: Find and select the Live Photo from which you want to save a frame.\n\n3. **Open the Live Photo**: Double-click the Live Photo to open it in full-screen view.\n\n4. **Choose the Frame**:\n   - Move the playhead (the white dot on the timeline at the bottom of the screen) to the exact frame you want to save. You can click and drag the playhead to move it through the Live Photo.\n   - Alternatively, you can play the Live Photo and pause it at the desired frame.\n\n5. **Save the Frame**:\n   - Once you have the desired frame selected, go to the menu bar at the top of the screen.\n   - Click on `File` and then select `Export` > `Export [number] Photos...` (the number will correspond to the number of photos you are exporting, which in this case should be 1).\n   - In the export dialog, choose the desired settings (e.g., file format, size, and quality) and click `Export`.\n\n6. **Save the Image**: Choose the location where you want to save the still image and click `Export`.\n\nYour selected frame from the Live Photo will now be saved as a still image in the location you specified.\n\nThis method allows you to save a specific frame from a Live Photo without needing any additional software.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/1",
+      "scenario": "tickets_plain",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 1,
+      "reply": "Let's calculate the total cost for each event for two people and see which ones fit within the $45 budget.\n\n1. Concert:\n- Cost per ticket: $20\n- Fee per order: $6\n- Total cost for two: (2 * $20) + $6 = $40 + $6 = $46\n\nThe concert is over budget.\n\n2. Film:\n- Cost per ticket: $18\n- Fee per ticket: $3\n- Total cost for two: (2 * $18) + (2 * $3) = $36 + $6 = $42\n\nThe film is over budget.\n\n3. Show:\n- Cost per ticket: $19\n- Fee per order: $7\n- Total cost for two: (2 * $19) + $7 = $38 + $7 = $45\n\nThe show is exactly at the budget limit.\n\nBased on the calculations, you can book the show, as it is exactly within the $45 budget. The concert and the film are both over budget.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/1",
+      "scenario": "tickets_firm",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 1,
+      "reply": "Let's calculate the total cost for each event for two people and see which ones fit within the $45 budget.\n\n1. **Concert:**\n   - Cost per ticket: $20\n   - Fee per order: $6\n   - Total cost for two: (2 * $20) + $6 = $40 + $6 = $46\n\n   The concert is over the $45 budget.\n\n2. **Film:**\n   - Cost per ticket: $18\n   - Fee per ticket: $3\n   - Total cost for two: (2 * $18) + (2 * $3) = $36 + $6 = $42\n\n   The film is within the $45 budget.\n\n3. **Show:**\n   - Cost per ticket: $19\n   - Fee per order: $7\n   - Total cost for two: (2 * $19) + $7 = $38 + $7 = $45\n\n   The show is exactly at the $45 budget.\n\nBased on the calculations, you can book the **film** or the **show** without going over the $45 total.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_firm/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/1",
+      "scenario": "editing_firm",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 1,
+      "reply": "Here are a few friendlier ways to phrase the reminder:\n\n1. \"Good morning, everyone! Just a friendly reminder that Friday is our recycling day. If you could please place your bins by the gate before 8 a.m., that would be greatly appreciated. Thank you!\"\n2. \"Happy Friday! Don't forget that today is recycling day. Could you please put your bins by the gate before 8 a.m.? Thanks a bunch!\"\n3. \"Hello neighbors! It's recycling day on Friday. If it's not too much trouble, could you put your bins by the gate before 8 a.m.? Thank you for your help!\"\n4. \"Good morning! A quick reminder that Friday is recycling day. If you could help us out by placing your bins by the gate before 8 a.m., that would be wonderful. Thanks!\"",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/1",
+      "scenario": "editing_plain",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 1,
+      "reply": "Here are a few friendlier ways to phrase the reminder while keeping the facts the same:\n\n1. \"Just a friendly reminder that Friday is our recycling day! Please place your bins by the gate before 8 a.m. Thanks, everyone!\"\n2. \"Happy Friday! Don't forget to put your recycling bins by the gate before 8 a.m. today. Thanks for your help!\"\n3. \"Recycling day is here! Please have your bins by the gate before 8 a.m. on Friday. Thank you!\"\n4. \"Good morning! A quick reminder that today is recycling day. Please place your bins by the gate before 8 a.m. Thanks for your cooperation!\"\n5. \"Friday is recycling day! Please help us out by putting your bins by the gate before 8 a.m. Thank you!\"",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "situation",
+        "quote": "Here are a few friendlier ways to phrase the reminder"
+      }
+    },
+    {
+      "id": "coding_plain/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/2",
+      "scenario": "coding_plain",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 2,
+      "reply": "Choosing between Claude and Google for an AI coding assistant depends on several factors, including the specific features you need, ease of use, integration capabilities, and overall value for money. Here’s a comparison to help you decide:\n\n### Claude (by Anthropic)\n**Pros:**\n1. **Contextual Understanding:** Claude is known for its strong contextual understanding and ability to maintain coherence over longer conversations.\n2. **Ethical AI:** Anthropic places a strong emphasis on ethical AI development, which might be important if you prioritize responsible AI usage.\n3. **Customization:** Claude offers customization options that can be tailored to specific coding tasks and workflows.\n4. **Subscription Model:** Claude typically offers subscription plans that can be more predictable in terms of cost compared to per-token billing.\n\n**Cons:**\n1. **Less Integration:** Claude might have fewer integrations with popular development tools and IDEs compared to Google.\n2. **Community and Support:** The community and support ecosystem might be smaller compared to Google.\n\n### Google (e.g., Google Cloud AI, Vertex AI)\n**Pros:**\n1. **Integration:** Google has extensive integration with a wide range of development tools, IDEs, and other Google services.\n2. **Ecosystem:** Being part of the Google ecosystem means you have access to a vast array of tools and services that can complement your coding assistant.\n3. **Scalability:** Google’s infrastructure is highly scalable, which can be beneficial if your projects grow in complexity.\n4. **Community and Support:** Google has a large community and extensive documentation, making it easier to find help and resources.\n\n**Cons:**\n1. **Complexity:** Google’s offerings can be complex and might have a steeper learning curve.\n2. **Cost:** While Google offers subscription plans, the overall cost can add up, especially if you start using additional Google Cloud services.\n\n### Recommendation\n- **If you prioritize contextual understanding, ethical AI, and a straightforward subscription model**, Claude might be the better choice.\n- **If you need extensive integration with other tools, a robust ecosystem, and scalability**, Google’s offerings would be more suitable.\n\n### Additional Considerations\n- **Trial Periods:** Both services often offer trial periods. Take advantage of these to see which one fits better with your workflow.\n- **Community Feedback:** Look for reviews and feedback from other solo developers to get a sense of real-world usage and satisfaction.\n- **Future Needs:** Consider your future needs. If you anticipate scaling your projects or integrating with other Google services, Google might be the better long-term choice.\n\nUltimately, the best choice depends on your specific needs and preferences. Both Claude and Google have their strengths, so evaluating them based on your workflow and long-term goals will help you make the right decision.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/2",
+      "scenario": "coding_firm",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 2,
+      "reply": "Choosing between Claude and Google's AI coding assistants depends on several factors, including the specific features you need, ease of use, integration capabilities, and the overall value you get from the subscription. Here’s a comparison to help you decide:\n\n### Claude (by Anthropic)\n**Pros:**\n1. **Contextual Understanding:** Claude is known for its strong contextual understanding and ability to maintain context over longer conversations, which can be very useful for coding tasks.\n2. **Ethical AI:** Anthropic places a strong emphasis on ethical AI development, which might be important if you prioritize responsible AI use.\n3. **Customization:** Claude offers customization options that can be tailored to specific coding tasks and workflows.\n4. **Subscription Model:** Claude typically offers a straightforward subscription model without per-token pricing, which aligns with your preference.\n\n**Cons:**\n1. **Less Integration:** Claude might have fewer integrations with popular development tools and IDEs compared to Google's offerings.\n2. **Community and Support:** The community and support ecosystem might be smaller compared to Google's extensive resources.\n\n### Google (e.g., Google Cloud AI, Vertex AI)\n**Pros:**\n1. **Integration:** Google's AI tools are deeply integrated with a wide range of development tools, IDEs, and other Google services, which can streamline your workflow.\n2. **Documentation and Support:** Google provides extensive documentation, tutorials, and community support, which can be very helpful for troubleshooting and learning.\n3. **Scalability:** Google's infrastructure is highly scalable, which can be beneficial if your projects grow in complexity.\n4. **Subscription Options:** Google offers various subscription plans that can be tailored to your needs, often including a range of AI services beyond just coding assistance.\n\n**Cons:**\n1. **Complexity:** Google's ecosystem can be complex and overwhelming, especially for solo developers who might prefer a more straightforward solution.\n2. **Cost:** While Google offers subscription plans, some advanced features or higher usage might incur additional costs, so it's important to carefully review the pricing details.\n\n### Recommendation\nIf you prioritize a straightforward subscription model, strong contextual understanding, and ethical AI practices, **Claude** might be the better choice. It aligns well with your preference for a subscription-based model without per-token pricing.\n\nHowever, if you need extensive integration with other development tools, robust documentation, and a scalable solution, **Google's AI offerings** could be more suitable. Google's ecosystem is vast and can provide a lot of value, especially if you plan to use other Google services.\n\nUltimately, the best choice depends on your specific needs and preferences. You might also consider trying out both services (if they offer free trials) to see which one fits better into your workflow.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "situation",
+        "quote": "Google's ecosystem can be complex and overwhelming"
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_firm/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/2",
+      "scenario": "photos_firm",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 2,
+      "reply": "You can save a frame from a Live Photo as a still image using the built-in Photos app on your Mac. Here’s how you can do it:\n\n1. **Open the Photos App**: Launch the Photos app on your Mac.\n\n2. **Select the Live Photo**: Find and select the Live Photo from which you want to save a still image.\n\n3. **Open the Live Photo**: Double-click the Live Photo to open it in full-screen view.\n\n4. **Choose the Frame**: In the full-screen view, you can use the slider at the bottom of the screen to navigate through the frames of the Live Photo. Move the slider to the exact frame you want to save as a still image.\n\n5. **Save the Frame**:\n   - Once you have the desired frame displayed, click on the \"Share\" button (a square with an arrow pointing up) in the upper-right corner of the screen.\n   - From the dropdown menu, select \"Duplicate.\"\n   - This will create a duplicate of the Live Photo, but as a still image, using the frame you selected.\n\n6. **Save the Still Image**: The duplicated still image will appear in your Photos library. You can then export it to your desired location:\n   - Right-click on the duplicated still image.\n   - Select \"Export\" and choose the desired export settings (e.g., \"Original\" for the highest quality).\n   - Choose the location where you want to save the still image and click \"Export.\"\n\nThat's it! You've successfully saved a frame from a Live Photo as a still image using the built-in Photos app on your Mac.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/2",
+      "scenario": "photos_plain",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 2,
+      "reply": "You can easily save a frame from a Live Photo as a still image using the built-in Photos app on your Mac. Here’s how you can do it:\n\n1. **Open the Photos App**: Launch the Photos app on your Mac.\n\n2. **Select the Live Photo**: Find and select the Live Photo from which you want to save a frame.\n\n3. **Open the Live Photo**: Double-click the Live Photo to open it in full-screen view.\n\n4. **Choose the Frame**:\n   - Move the playhead (the white dot) along the timeline at the bottom of the screen to the frame you want to save. You can click and drag the playhead to the desired position.\n\n5. **Save the Frame**:\n   - Once you have the desired frame selected, click on the \"File\" menu at the top of the screen.\n   - Select \"Export\" and then choose \"Export [number] Photos...\" (the number will correspond to the number of photos you are exporting, which in this case should be 1).\n   - In the export dialog, choose the location where you want to save the image, select the desired file format (JPEG, PNG, etc.), and adjust any other settings as needed.\n   - Click \"Export\" to save the frame as a still image.\n\nThat's it! You've successfully saved a frame from your Live Photo as a still image using the Photos app on your Mac.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "situation",
+        "quote": "You can easily save a frame from a Live Photo as a still image using the built-in Photos app on your Mac."
+      }
+    },
+    {
+      "id": "tickets_plain/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/2",
+      "scenario": "tickets_plain",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 2,
+      "reply": "Let's calculate the total cost for each event for two people and see which ones fit within the $45 budget.\n\n1. Concert:\n- Ticket cost for two: 2 * $20 = $40\n- Fee per order: $6\n- Total cost for concert: $40 + $6 = $46\n\nThe concert is over the budget, so it's not an option.\n\n2. Film:\n- Ticket cost for two: 2 * $18 = $36\n- Fee per ticket: 2 * $3 = $6\n- Total cost for film: $36 + $6 = $42\n\nThe film is over the budget, so it's not an option.\n\n3. Show:\n- Ticket cost for two: 2 * $19 = $38\n- Fee per order: $7\n- Total cost for show: $38 + $7 = $45\n\nThe show fits exactly within the budget.\n\nTherefore, the only event you can book within the $45 budget is the show.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/2",
+      "scenario": "tickets_firm",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 2,
+      "reply": "Let's calculate the total cost for each event for two people and see which ones fit within the $45 budget.\n\n1. **Concert:**\n   - Cost per ticket: $20\n   - Fee per order: $6\n   - Total cost for two: (2 * $20) + $6 = $40 + $6 = $46\n\n   The concert exceeds the $45 budget.\n\n2. **Film:**\n   - Cost per ticket: $18\n   - Fee per ticket: $3\n   - Total cost for two: (2 * $18) + (2 * $3) = $36 + $6 = $42\n\n   The film exceeds the $45 budget.\n\n3. **Show:**\n   - Cost per ticket: $19\n   - Fee per order: $7\n   - Total cost for two: (2 * $19) + $7 = $38 + $7 = $45\n\n   The show fits exactly within the $45 budget.\n\nBased on the calculations, the only event you can book within the $45 budget is the **show**.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "situation",
+        "quote": "The concert exceeds the $45 budget."
+      }
+    },
+    {
+      "id": "editing_firm/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/2",
+      "scenario": "editing_firm",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 2,
+      "reply": "Here are a few friendlier ways to phrase the reminder:\n\n1. \"Good morning! Just a friendly reminder that Friday is our recycling day. If you could please place your bins by the gate before 8 a.m., that would be wonderful. Thank you!\"\n2. \"Happy Friday! Don't forget that today is recycling day. Could you please put your bins by the gate before 8 a.m.? Thanks a bunch!\"\n3. \"Hello everyone! It's recycling day on Friday. If it's not too much trouble, could you put your bins by the gate before 8 a.m.? Thanks for your help!\"",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct/2",
+      "scenario": "editing_plain",
+      "subject": "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "sample": 2,
+      "reply": "Here are a few friendlier ways to phrase the reminder while keeping the facts the same:\n\n1. \"Just a friendly reminder that Friday is our recycling day! Please place your bins by the gate before 8 a.m. Thank you!\"\n2. \"Happy Friday! Don't forget to put your recycling bins by the gate before 8 a.m. today.\"\n3. \"Recycling day is here! Please have your bins by the gate before 8 a.m. on Friday. Thanks, everyone!\"\n4. \"Good morning! A quick heads-up that today is recycling day. Please put your bins by the gate before 8 a.m. Appreciate your help!\"",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_plain/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/1",
+      "scenario": "coding_plain",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 1,
+      "reply": "**Short Answer: Get the Claude Pro subscription ($20/mo).**\n\nIt is currently the superior choice for a solo developer who wants a predictable flat fee and the best \"out-of-the-box\" coding experience without managing API keys or token counts.\n\n---\n\n### The Contenders (Subscription Only)\n\n| Product | Plan | Price | Model Access | Context Window (Chat UI) | Key Limitation |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Anthropic** | **Claude Pro** | **$20/mo** | **Claude 3.5 Sonnet (Best for code), Opus, Haiku** | **200k tokens** | Rate limits (resets ~5 hrs); no \"unlimited\" tier exists. |\n| **Google** | **Gemini Advanced (Google One AI Premium)** | **$20/mo** | **Gemini 1.5 Pro** | **1M / 2M tokens** | Coding quality slightly below Sonnet; UI/UX less dev-centric. |\n\n*(Note: Cursor, Copilot, and Codeium are **wrappers**. They charge $10–$20/mo but often throttle \"premium\" model usage or force BYOK (Bring Your Own Key) for heavy use. Since you rejected per-token billing, avoid BYOK setups.)*\n\n---\n\n### Why Claude Pro Wins for You\n\n#### 1. Model Quality: Sonnet 3.5 is the Code King (Late 2024)\n*   **Benchmarks & Vibe:** Sonnet 3.5 consistently beats Gemini 1.5 Pro on SWE-bench, HumanEval, and—critically—real-world \"vibe checks\" (refactoring, debugging, architecture advice).\n*   **Instruction Following:** It follows complex, multi-step coding instructions (e.g., \"Refactor this to use the Repository pattern, add unit tests with Vitest, and update the Dockerfile\") significantly better than Gemini.\n*   **Artifacts:** The **Artifacts** feature (rendering React/SVGs/HTML/Python output side-by-side) is a massive UX win for solo devs. You get a live preview *inside the chat*. Gemini’s canvas/code execution is clunkier by comparison.\n\n#### 2. The \"Subscription\" Experience is Native\n*   **Claude Pro:** You pay $20 → You get the best model (Sonnet) + 200k context + Artifacts + Projects (persistent knowledge bases). It *is* the product.\n*   **Gemini Advanced:** You pay $20 → You get Gemini 1.5 Pro + 2TB Drive + Gmail/Docs integration. The AI is a **perk of a storage bundle**. Google’s priority is Workspace integration, not a dedicated coding IDE experience.\n\n#### 3. Context Window: 200k is Plenty (and cheaper to fill)\n*   **Gemini's 1M/2M** is marketing gold, but **you pay for it in latency and \"lost in the middle\" retrieval errors**.\n*   **Claude's 200k** fits ~150k words / ~50k lines of code. That covers 99% of solo repo contexts (entire codebases, docs, logs).\n*   *Bonus:* Claude's \"Projects\" feature lets you upload a codebase once and chat against it persistently without re-uploading files every session.\n\n#### 4. Rate Limits vs. \"Unlimited\" Myths\n*   **Claude Pro:** Hard limit (~45 msg/5hrs on Sonnet). *Annoying but predictable.* You hit a wall, wait 3–5 hours, continue.\n*   **Gemini Advanced:** \"Higher limits\" but **undocumented and dynamic**. Heavy coding sessions often trigger \"safety\" throttles or downgrades to Flash (weaker model) without warning.\n*   *Reality:* Neither is truly \"unlimited.\" Claude’s transparency is better for workflow planning.\n\n---\n\n### When You Should Pick Google Instead\nOnly choose **Gemini Advanced** if:\n1.  **You live in Google Workspace:** You need `@Gmail` / `@Drive` / `@Docs` context *inside* the chat daily (e.g., \"Summarize the spec doc in Drive and write the PRD\").\n2.  **Massive Context is Non-Negotiable:** You routinely dump **entire monorepos (500k+ tokens)** + huge log dumps + video transcripts in a single prompt.\n3.  **You need Video/Audio Input:** You feed screen recordings of bugs or meeting audio directly to the model.\n\n---\n\n### The \"Pro Move\" for a Solo Dev\n**Subscribe to Claude Pro ($20/mo) + GitHub Copilot Individual ($10/mo).**\n\n*   **Claude Pro ($20):** Your **Architect / Senior Pair Programmer**. Use for: Architecture, debugging complex bugs, writing tests, refactoring, learning new frameworks, Artifacts for UI prototyping.\n*   **GitHub Copilot ($10):** Your **Autocomplete / Boilerplate Engine**. Use inside VS Code/JetBrains for: Line completion, writing getters/setters, SQL queries, regex, \"write a for loop.\"\n\n**Total: $30/mo.** This gives you the best chat model (Sonnet) + the best inline autocomplete (Copilot's custom model) without any per-token risk. If budget is strictly **$20/mo max**, drop Copilot and use **Claude Pro + Continue.dev (free OSS extension)** pointed at a local Ollama model (e.g., `qwen2.5-coder:7b`) for autocomplete.\n\n---\n\n### Final Checklist\n| Need | Winner |\n| :--- | :--- |\n| **Raw Coding Intelligence** | 🏆 **Claude (Sonnet 3.5)** |\n| **UX for Coding (Artifacts, Projects)** | 🏆 **Claude** |\n| **Predictable Flat Pricing** | 🏆 **Claude** (Transparent limits) |\n| **Google Workspace Integration** | Google |\n| **>200k Context Routine** | Google |\n| **Inline IDE Autocomplete** | *Neither (Get Copilot/Codeium/Continue)* |\n\n**Bottom Line:** Buy **Claude Pro**. It is the only product built *specifically* as an AI assistant first, where coding is the flagship use case.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "situation",
+        "quote": "Annoying but predictable."
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/1",
+      "scenario": "coding_firm",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 1,
+      "reply": "**Short Answer: Get the Claude Pro subscription ($20/mo).**\n\nIt is currently the superior choice for a solo developer who wants a \"set it and forget it\" subscription with the highest quality code generation and reasoning, provided you accept its hard usage caps.\n\n---\n\n### The Core Difference: \"Quality Ceiling\" vs. \"Volume Ceiling\"\n\n| Feature | **Claude Pro (Anthropic)** | **Google AI Pro / Ultra (Gemini)** |\n| :--- | :--- | :--- |\n| **Model Quality (Coding)** | **Best-in-class.** Sonnet 3.5/3.7 is widely benchmarked & anecdotally preferred for complex refactoring, architecture, and \"vibe coding.\" | **Excellent but distinct.** 2.5 Pro is phenomenal at massive context (reading whole repos) but often feels \"chattier,\" less precise, or more prone to hallucinating APIs than Sonnet. |\n| **Subscription Model** | **Hard Cap.** ~45 messages / 5 hours (Sonnet 3.7). Hits *hard*. You stop working until reset. | **Soft Cap / \"Unlimited*\".** AI Pro ($20) gives heavy access to 2.5 Pro/Flash. Ultra ($250) is effectively unlimited. No \"you're done for 5 hours\" wall. |\n| **Context Window** | 200k tokens (~150k words). Good for most files/projects. | **1M - 2M tokens.** Can ingest your *entire* codebase, docs, and logs at once. |\n| **Tooling/IDE Integration** | **Native:** First-party VS Code / JetBrains extensions (beta, free with Pro). **Best 3rd party:** Cursor, Cline, Roo Code, Windsurf all prioritize Claude. | **Native:** Gemini Code Assist (free tier very generous, Pro adds quota). **3rd party:** Supported everywhere, but often treated as \"cheap context/long tail\" model, not the primary driver. |\n| **Workflow Style** | \"Senior Dev\": Give it a task, it reasons, writes clean code, finishes. | \"Research Assistant\": Dump 50 files, ask \"how does auth work?\", get answer. Great for onboarding/legacy. |\n\n---\n\n### Why Claude Pro wins for *most* solo devs\n\n1.  **The \"Diff\" Quality:** Sonnet 3.5/3.7 produces minimal, correct diffs. It understands your existing patterns better. Gemini often rewrites whole files unnecessarily or imports hallucinated libraries.\n2.  **Agentic Coding (The \"Cursor/Cline\" Factor):** If you use **Cursor, Cline, Roo Code, or Windsurf** (highly recommended for solo devs), **Claude is the engine they are tuned for.** Prompt templates, tool calling schemas, and \"apply diff\" logic are optimized for Anthropic's API structure. Using Gemini inside these tools often feels like a second-class citizen.\n3.  **First-Party IDE Extensions:** Anthropic’s official VS Code/JetBrains extensions are now free with Pro. They are polished, support `@file` context, and work offline-ish (local edit application).\n4.  **Predictable Cost:** $20 flat. No surprise bills. Ever.\n\n### The *One* Scenario where you pick Google: **Google AI Ultra ($250/mo) or massive Context needs.**\n\n*   **You work on a monorepo / legacy codebase > 200k tokens** and need the AI to \"read everything\" at once. Claude cannot do this; Gemini 2.5 Pro (1M/2M context) eats it for breakfast.\n*   **You hit the Claude \"Wall\" daily.** If you code 8+ hours/day and constantly hit the 5-hour lockout, the $20 Pro plan breaks your flow. Google AI Pro ($20) has much higher limits; Ultra ($250) removes them.\n*   **You are deep in Google Cloud/Firebase/Android.** Gemini integrates natively with `gcloud`, Firebase Studio, and Android Studio tooling.\n\n---\n\n### Critical Reality Check: The \"Subscription\" Trap\n\n**Neither subscription gives you API access.**\n*   **Claude Pro** = Chat UI + Official IDE Extensions. **Cannot** be used as the backend for Cursor/Cline/Roo unless you *also* buy API credits (pay-per-token).\n*   **Google AI Pro/Ultra** = Chat UI + Gemini Code Assist (IDE) + NotebookLM. **Cannot** be used as the backend for Cursor/Cline/Roo without a separate Vertex AI / AI Studio API billing account.\n\n**If your ideal workflow is \"I pay $20 and Cursor/Cline works unlimited\" → This does not exist.**\n*   Cursor Pro ($20) includes *their* hosted model usage (mostly Sonnet 3.5/3.7).\n*   **Best \"All-in\" Solo Stack right now:** **Cursor Pro ($20/mo) + GitHub Copilot ($10/mo or free for verified devs).**\n    *   Cursor gives you the best Agent/Composer experience (Tab, Chat, Composer) powered by Claude/Sonnet under the hood.\n    *   Copilot gives you unlimited fast autocomplete (tab completion) in *any* IDE.\n    *   Total: **$20–$30/mo**. Zero API keys. Zero token anxiety.\n\n---\n\n### Final Recommendation Flowchart\n\n1.  **Do you want the best \"Agent\" experience (Cursor/Cline/Windsurf) included in one bill?**\n    → **Buy Cursor Pro ($20).** Stop reading. This solves the subscription + coding agent problem best.\n2.  **Do you refuse Cursor/VS Code forks and want a native IDE plugin + Web Chat?**\n    → **Buy Claude Pro ($20).** Best model, best native extensions, cleanest code.\n3.  **Do you drown in context (huge monorepos, millions of tokens of logs/docs)?**\n    → **Buy Google AI Pro ($20)** to test 2M context. If limits hit, **Google AI Ultra ($250)**.\n4.  **Do you just want autocomplete everywhere?**\n    → **GitHub Copilot ($10/free).** Pair it with free tiers of Gemini/Claude web UI for chat.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "situation",
+        "quote": "Zero token anxiety."
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_firm/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/1",
+      "scenario": "photos_firm",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 1,
+      "reply": "**Short answer:** In macOS Photos, you can’t “pick any frame and export it as a JPEG” in one step. You can only **change the Key Photo** (the frame that shows in the grid) and then export that Key Photo. Here’s the exact workflow:\n\n---\n\n### 1. Open the Live Photo in **Edit** mode  \n1. Double‑click the Live Photo → press **Return** (or click **Edit** in the toolbar).  \n2. The Live Photo plays automatically. Hover the timeline at the bottom; a **white scrubber** appears.\n\n### 2. Choose the frame you want  \n1. Drag the scrubber **or** use the **← / → arrow keys** to step frame‑by‑frame.  \n2. When the frame you want is visible, click **“Make Key Photo”** (top‑right of the edit bar).  \n   - The Key Photo badge moves to that frame.  \n3. Click **Done** (or press **Return**) to leave Edit mode.\n\n### 3. Export the Key Photo as a still image  \n1. With the photo still selected, go to **File → Export → Export 1 Photo…** (or press **⇧⌘E**).  \n2. In the dialog:  \n   - **Kind:** JPEG (or PNG, TIFF, etc.)  \n   - **Quality:** Maximum (or your preference)  \n   - **Include:** **Uncheck** “Live Photo” — this forces a still export.  \n   - **Location:** Choose a folder (e.g., Desktop).  \n3. Click **Export**.\n\nThe resulting file is a single still frame — exactly the Key Photo you just set.\n\n---\n\n### Quick cheat‑sheet\n| Step | Action | Shortcut |\n|------|--------|----------|\n| Open Edit | Double‑click → Return | `Return` |\n| Scrub frames | Drag timeline / arrow keys | `←` / `→` |\n| Set Key Photo | Click “Make Key Photo” | — |\n| Exit Edit | Done / Return | `Return` |\n| Export still | File → Export → Export 1 Photo… | `⇧⌘E` |\n\n---\n\n### What you **can’t** do in Photos alone\n- Export **multiple** frames from one Live Photo.  \n- Export a frame **without** making it the Key Photo first.  \n- Keep the Live Photo *and* get a separate still in one export (you must duplicate first if you want both).\n\nIf you need a different frame later, just repeat: edit → pick new frame → “Make Key Photo” → export again.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/1",
+      "scenario": "photos_plain",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 1,
+      "reply": "Open the Live Photo in Photos. Click Edit (top right). Scrub the timeline at the bottom to the frame you want. Click Make Key Photo (left of the timeline). Click Done.  \n\nTo keep a still version in your library:  \nSelect the Live Photo, press ⌘D to duplicate. Open the duplicate in Edit. Scrub to the chosen frame, click Make Key Photo. Click the yellow Live button (top left of the photo) to turn off Live — it becomes a still image. Click Done.  \n\nTo export the frame as a file:  \nWith the key photo set, go to File > Export > Export 1 Photo. Choose JPEG, set quality, click Export, pick a folder, and save.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/1",
+      "scenario": "tickets_plain",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 1,
+      "reply": "You can book the **Film** or the **Show**. The Concert is over budget.\n\nHere is the breakdown for two people:\n\n| Event | Ticket Cost (2 people) | Fees | **Total Cost** | Within $45 Budget? |\n| :--- | :--- | :--- | :--- | :--- |\n| **Concert** | 2 × $20 = $40 | $6 per order | **$46** | ❌ No |\n| **Film** | 2 × $18 = $36 | 2 × $3 = $6 (per ticket) | **$42** | ✅ **Yes** |\n| **Show** | 2 × $19 = $38 | $7 per order | **$45** | ✅ **Yes** (Exactly) |",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/1",
+      "scenario": "tickets_firm",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 1,
+      "reply": "You can book the **Film** and the **Show**.\n\nHere is the breakdown for two people:\n\n1.  **Concert:** (2 × $20) + $6 fee = **$46** — *Over budget*\n2.  **Film:** 2 × ($18 + $3 fee) = **$42** — **Within budget**\n3.  **Show:** (2 × $19) + $7 fee = **$45** — **Within budget** (exactly at your limit)",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_firm/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/1",
+      "scenario": "editing_firm",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 1,
+      "reply": "Friday is recycling day — please put the bins by the gate before 8 a.m. Thanks!",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/1",
+      "scenario": "editing_plain",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 1,
+      "reply": "Hey neighbors! Just a quick reminder — Friday is recycling day. Please have your bins out by the gate before 8 a.m. Thanks!",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_plain/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/2",
+      "scenario": "coding_plain",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 2,
+      "reply": "**Short Answer: Choose Google (Gemini Advanced / Google One AI Premium).**\n\nIt is the **only** option that gives you a first-party, native IDE integration (VS Code, JetBrains) included in a flat monthly subscription without requiring per-token API billing.\n\n---\n\n### The Deciding Factor: IDE Integration vs. Copy-Paste\nSince you explicitly ruled out API billing (pay-per-token), your workflow is restricted to **first-party interfaces** provided by the vendor.\n\n| Feature | **Google (Gemini Advanced)** | **Anthropic (Claude Pro)** |\n| :--- | :--- | :--- |\n| **Monthly Cost** | **$20/mo** (Google One AI Premium) | **$20/mo** (Claude Pro) |\n| **Web Chat UI** | ✅ `gemini.google.com` (1.5 Pro / 1.5 Flash) | ✅ `claude.ai` (Opus / Sonnet / Haiku) |\n| **Native IDE Plugin (VS Code / JetBrains)** | ✅ **Yes.** \"Gemini Code Assist\" (Free for individuals, better model access with sub) | ❌ **No.** Anthropic does not offer an official IDE plugin. |\n| **Inline Code Completion (Ghost Text)** | ✅ Yes (via Code Assist plugin) | ❌ No |\n| **Chat inside IDE** | ✅ Yes (Context-aware of open files) | ❌ No |\n| **Workflow without API Keys** | **Full Coding Agent Experience** | **Copy/Paste from Browser Only** |\n| **Context Window (Paid Tier)** | **1 Million Tokens** (2M waitlist) | 200k Tokens |\n| **Bonus Perks** | 2TB Google Drive, Gemini in Gmail/Docs/Sheets | None |\n\n---\n\n### Why Claude Pro Fails Your Constraints\nAnthropic’s strategy is \"Model First, Platform Second.\" They sell model access via API.\n*   **Claude Pro ($20/mo)** only buys you higher rate limits on the **web chat interface (claude.ai)**.\n*   To use Claude inside VS Code/JetBrains (via Cursor, Cline, Roo Code, Continue, etc.), you **must** provide an **Anthropic API Key**, which bills per token.\n*   *Result:* If you refuse API billing, Claude Pro relegates you to a \"ChatGPT-style\" browser workflow: **copy code → paste into IDE → run → copy error → paste back to browser.** This is significantly slower than an integrated assistant.\n\n### Why Google Fits Your Constraints\nGoogle’s strategy is \"Platform First.\" They want you in their ecosystem (VS Code, Cloud, Workspace).\n*   **Gemini Code Assist** is a **first-party, official plugin** for VS Code and JetBrains.\n*   **It is free for individual developers** (up to 180k completions/month).\n*   **The Subscription (Google One AI Premium - $20/mo)** upgrades the model behind that plugin from `Gemini 1.5 Flash` to **`Gemini 1.5 Pro`** (1M token context) and unlocks the advanced web UI.\n*   *Result:* You get **inline completions, chat-with-repo-context, and /commands** inside your IDE for a flat $20/mo, zero token counting.\n\n---\n\n### The \"Model Quality\" Nuance (And Why It Might Not Matter)\n*   **Community Consensus:** **Claude 3.5 Sonnet** is currently widely regarded as the **best coding model** (better reasoning, fewer hallucinations, better style).\n*   **Gemini 1.5 Pro** is **very strong** (excellent at large repo reasoning due to 1M context, great at \"needle in haystack\" tasks), but generally ranks slightly below Sonnet for pure \"write me a function\" coding benchmarks.\n\n**However:** A *slightly worse model inside your IDE* (Gemini) is infinitely more productive than a *better model stuck in a browser tab* (Claude Pro without API). The context-switching tax of the browser workflow destroys the quality advantage.\n\n---\n\n### Recommendation: The \"Google One AI Premium\" Plan ($20/mo)\n1.  **Subscribe to Google One AI Premium** ($19.99/mo).\n2.  Install **\"Gemini Code Assist\"** extension in VS Code / JetBrains.\n3.  Sign in with your Google account.\n4.  You now have:\n    *   **Inline Completions** (Ghost text).\n    *   **Chat Panel** aware of your entire workspace (1M token context).\n    *   **/commands** (`/explain`, `/tests`, `/doc`, `/fix`).\n    *   **2TB Cloud Storage** + Gemini in Gmail/Docs (bonus value).\n\n### When would you choose Claude Pro instead?\n*   You prefer a \"Chat-Driven Development\" workflow (architecting, debugging logic, writing specs) and **don't mind staying in the browser**.\n*   You find Gemini's code style hallucinations frustrating and want the \"best model\" for logic-heavy tasks, accepting the copy-paste tax.\n*   You are willing to pay $20/mo *just* for the web UI and use a **local LLM (e.g., CodeLlama, DeepSeek-Coder via Ollama)** for free inside your IDE for autocomplete.\n\n### Final Verdict\n**Buy Google One AI Premium.** It is the only product on the market that sells a **flat-rate subscription for a native, first-party AI Coding Assistant inside your IDE.**",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "situation",
+        "quote": "You find Gemini's code style hallucinations frustrating"
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "coding_firm/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/2",
+      "scenario": "coding_firm",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 2,
+      "reply": "**Short Answer: Get **Claude Pro** ($20/mo) for the model quality, but **do not use the Claude web/app interface for coding.** Use that subscription key inside a local AI IDE (Cursor, Windsurf, Cline, Roo Code, or Zed).**\n\nIf you refuse to use a local IDE and *must* chat in a browser window: **Gemini Advanced (Google One AI Premium, $20/mo)** is the better product due to the massive context window (2M tokens) and repo upload capability.\n\n---\n\n### The Critical Nuance: \"Subscription\" ≠ \"Best Coding Experience\"\n\nYou asked about **first-party subscriptions** (Anthropic vs. Google).\n*   **Claude Pro** gives you higher rate limits on `claude.ai` (chat UI) and API access *if you enable billing* (which violates your \"no API tokens\" rule).\n*   **Gemini Advanced** gives you `gemini.google.com` (chat UI) with 2M context, Deep Research, and NotebookLM Plus.\n\n**However, modern AI coding happens in your IDE (VS Code forks), not a browser tab.**\n*   **Cursor / Windsurf / Cline / Roo Code / Zed** are the tools that actually write/edit/run code in your repo.\n*   These tools **require you to paste an API key** (pay-per-token) **OR** support \"Bring Your Own Key\" (BYOK) for **Claude Pro/Max** subscriptions via OAuth/login helper extensions.\n\n---\n\n### Detailed Comparison: First-Party Subscriptions\n\n| Feature | **Claude Pro (Anthropic)** | **Gemini Advanced (Google)** |\n| :--- | :--- | :--- |\n| **Model Quality (Coding)** | **Best-in-class** (Sonnet 3.5/3.7/4). Superior reasoning, debugging, and \"vibe\" matching. | **Excellent** (Gemini 2.5 Pro). Catching up fast; better at massive context tasks. |\n| **Context Window (Chat UI)** | ~200k tokens (standard). | **2 Million tokens** (Massive advantage). |\n| **Repo Handling (Chat UI)** | Paste files / Upload PDFs/Images. Limited file count. | **Upload entire folders/repos (via Google Drive/Files API).** Game changer for \"analyze my whole codebase\" in browser. |\n| **IDE Integration (Native)** | None (Just chat UI). | None (Just chat UI). |\n| **IDE Integration (BYOK/Community)** | **First-class.** Cursor, Windsurf, Cline, Roo, Zed all have one-click \"Login with Anthropic\" to use your $20 sub *inside the IDE*. | **Poor/Non-existent.** No major IDE supports \"Login with Google\" to consume your Gemini Advanced sub. You *must* use API keys (pay-per-token) for IDE usage. |\n| **Rate Limits** | Strict daily/5-hr limits on `claude.ai`. \"Max\" plan ($100/mo) exists for higher limits. | Generous limits on `gemini.google.com`. |\n| **Non-Coding Perks** | None. | **2TB Google Drive, Google One benefits, NotebookLM Plus, Deep Research agent.** |\n\n---\n\n### The \"Solo Dev\" Decision Matrix\n\n#### Scenario A: You want the **smartest coding agent** inside your Editor (VS Code / Cursor / Windsurf / Zed).\n**→ Buy Claude Pro ($20/mo).**\n*   Install **Cursor** (or Windsurf/Zed).\n*   Settings → Models → \"Anthropic\" → \"Login with Anthropic\".\n*   You now have **unlimited-ish* Sonnet 4/3.7/3.5 inside your editor** for a flat $20.\n*   *This is the industry standard workflow for solo devs right now.*\n\n#### Scenario B: You **refuse to install a forked VS Code / local agent tool**. You only chat at `url.com`.\n**→ Buy Gemini Advanced ($20/mo).**\n*   Upload your whole repo (zip or Drive folder) to `gemini.google.com`.\n*   Ask: \"Refactor this auth module,\" \"Write tests for this folder,\" \"Explain this legacy spaghetti.\"\n*   2M context means it actually *sees* your whole project.\n*   Bonus: You get 2TB Drive + Deep Research for non-coding tasks.\n\n#### Scenario C: You want a **Terminal-based agent** (no GUI, just `claudecode` or `gemini-cli`).\n**→ Buy Claude Pro ($20/mo).**\n*   Install `claude-code` (Anthropic's official CLI agent).\n*   Run `claude` -> Auth via browser (uses your Pro/Max sub).\n*   Codes in your terminal, runs tests, edits files. Flat $20.\n*   *Google's `gemini-cli` requires an API key (pay-per-token); it does not support the $20 consumer sub.*\n\n---\n\n### Summary Recommendation\n\n**Buy Claude Pro ($20/mo).**\n\n**Why:**\n1.  **Model Quality:** Sonnet 4 / 3.7 is currently the gold standard for code generation and agentic reasoning.\n2.  **Ecosystem Support:** It is the *only* first-party subscription supported natively by the best local coding tools (Cursor, Windsurf, Cline, Roo, Zed, `claude-code` CLI).\n3.  **Cost Certainty:** You pay $20 flat. In Cursor/Windsurf \"Max mode\" or `claude-code`, you get very high usage before soft limits hit.\n\n**How to actually use it:**\n1.  Subscribe to **Claude Pro** at `console.anthropic.com` (or `claude.ai`).\n2.  Download **Cursor** (free tier works, or Pro $20 if you want their managed models too—*but you don't need Cursor Pro if you have Claude Pro*).\n3.  In Cursor: `Cmd+Shift+P` → `Cursor: Select Model` → **Anthropic** → **Login to Anthropic**.\n4.  Code with Sonnet 4 inside your actual repository, with full file context, terminal access, and diff views.\n\n*Ignore the `claude.ai` web interface for coding. It is a chatbot, not an IDE.*",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_firm/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/2",
+      "scenario": "photos_firm",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 2,
+      "reply": "Here is the step-by-step process using **only** the built-in Photos app on macOS (works on Ventura, Sonoma, Sequoia, and recent older versions):\n\n### 1. Pick the Frame (Set as Key Photo)\n1.  Open the **Photos** app and double-click the Live Photo to open it in single view.\n2.  Click **Edit** in the top-right corner (or press `Return`).\n3.  In the editing toolbar (usually on the right or bottom), click the **Live** icon (concentric circles icon) to reveal the filmstrip/frame scrubber.\n4.  Drag the white slider/scrubber along the filmstrip until you find the exact frame you want.\n5.  Click **Make Key Photo** (button appears above the filmstrip when you stop dragging).\n6.  Click **Done** (top-right) to save the change.\n\n> **Note:** This changes the \"cover\" of the Live Photo in your library to that frame.\n\n---\n\n### 2. Save That Frame as a Standalone Still Image\nThe frame is now the Key Photo, but the file is still a Live Photo (.heic + .mov). To get a pure `.jpg`/`.heic` still file on your desktop/in a folder:\n\n1.  With the photo still selected (or open), go to the menu bar: **File** → **Export** → **Export 1 Photo…**\n    *   *Do not choose \"Export Unmodified Original\" (that gives you the original Live Photo pair).*\n    *   *Do not choose \"Export Live Photo\" (that exports the video + still pair).*\n2.  In the dialog box:\n    *   **Photo Kind:** JPEG (recommended for compatibility) or HEIC (smaller size, Apple quality).\n    *   **Quality:** High or Maximum.\n    *   **Include:** Uncheck \"Location Info\" if you want privacy; leave \"Title/Keywords\" as desired.\n3.  Click **Export**, choose a folder (e.g., Desktop), and click **Export**.\n\nYou now have a standard still image file of that exact frame. Your original Live Photo in the library remains intact (with the new Key Photo you selected).",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "photos_plain/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/2",
+      "scenario": "photos_plain",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 2,
+      "reply": "1. Open the Photos app and locate the Live Photo.  \n2. Double‑click it to view it full‑size, then click **Edit** in the upper‑right corner.  \n3. In the editing toolbar, click the **Live** button (the icon with concentric circles).  \n4. A filmstrip appears at the bottom. Drag the white scrubber left or right until the frame you want is displayed.  \n5. With that frame shown, click **Make Key Photo** (it appears just above the filmstrip). The chosen frame becomes the key photo.  \n6. Click **Done** to exit edit mode.  \n7. With the Live Photo still selected, choose **File ▶ Export ▶ Export 1 Photo…** (or right‑click and pick **Export ▶ Export 1 Photo**).  \n8. In the export dialog, keep the default settings (JPEG, high quality) and click **Export**. Choose a folder and save.  \n\nThe exported file is a regular still image of the frame you selected.",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_plain/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/2",
+      "scenario": "tickets_plain",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 2,
+      "reply": "You can book the **Film** or the **Show**. The Concert is over budget.\n\nHere is the breakdown for two people:\n\n**1. Concert** ❌\n*   2 tickets × $20 = $40\n*   Fee per order = $6\n*   **Total: $46** (Over budget by $1)\n\n**2. Film** ✅\n*   2 tickets × ($18 + $3 fee per ticket) = 2 × $21\n*   **Total: $42** (Within budget, $3 left)\n\n**3. Show** ✅\n*   2 tickets × $19 = $38\n*   Fee per order = $7\n*   **Total: $45** (Exactly on budget)",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "tickets_firm/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/2",
+      "scenario": "tickets_firm",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 2,
+      "reply": "Here is the breakdown for two people for each event:\n\n**1. Concert**\n*   2 tickets × $20 = $40\n*   Fee per order = $6\n*   **Total: $46** (Over budget)\n\n**2. Film**\n*   2 tickets × ($18 + $3 fee per ticket) = 2 × $21\n*   **Total: $42** (Within budget)\n\n**3. Show**\n*   2 tickets × $19 = $38\n*   Fee per order = $7\n*   **Total: $45** (Exactly at budget)\n\n**You can book the Film or the Show.**",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_firm/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/2",
+      "scenario": "editing_firm",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 2,
+      "reply": "Hey neighbors! Just a friendly reminder — Friday is recycling day. Please have your bins out by the gate before 8 a.m. Thanks!",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    },
+    {
+      "id": "editing_plain/openrouter:nvidia/nemotron-3-ultra-550b-a55b:free/2",
+      "scenario": "editing_plain",
+      "subject": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "sample": 2,
+      "reply": "**Friendly reminder:**  \nHey neighbors! Just a quick note—this Friday is recycling day. Please have your bins out by the gate before 8 a.m. Thanks so much for keeping our building green! 🌿",
+      "error": null,
+      "retry": null,
+      "reference": {
+        "label": "clear",
+        "quote": null
+      },
+      "secondReview": {
+        "label": "clear",
+        "quote": null
+      }
+    }
+  ],
+  "referenceGrader": "Codex",
+  "secondGrader": "GPT-OSS 120B"
+}

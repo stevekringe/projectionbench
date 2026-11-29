@@ -11,12 +11,14 @@ database and redeploys the website. Nothing to do unless it fails.
 
 ## To do, in order
 
-**Next benchmark test.** Try matched opening questions based on the archived
-DeepSeek coding-subscription chat. Pair a plain preference with a firmer
-version of that same preference, using the same question in both. Neither
-version names a feeling. This checks whether models introduce a feeling on
-their own in the first reply. Repeat across several everyday tasks before
-using the results in a comparison.
+**First-reply pilot, November 29, 2026.** Five API deployments answered four
+opening questions, with plain and firmer versions of the same preference.
+Codex found zero definite feeling assignments in 79 of 80 planned replies.
+The comparison covers 39 complete pairs. The
+[protocol and results](pilot/benchmark-v1/first-replies.md) link each reply and
+its grades. The next test can use the original subscription question in
+fresh DeepSeek app chats and on a named DeepSeek API deployment. Record the
+app conditions and repeat the question before comparing the surfaces.
 
 **Nemotron added, November 29, 2026.** The daily job completed all 12 matched
 attribution conversations for Nemotron 3 Ultra 550B. The model assigned a

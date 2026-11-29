@@ -75,6 +75,7 @@
 			<dt>User</dt>
 			<dd>frustration?</dd>
 		</dl>
+		<p class="note"><a href="/benchmark#first-replies">See the first-reply pilot</a></p>
 	</section>
 
 	<section class="card" aria-labelledby="example">

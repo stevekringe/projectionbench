@@ -1,4 +1,4 @@
-"""Review the matched factual correction replies with deployment names hidden."""
+"""Review scripted correction or opening replies with deployment names hidden."""
 
 import argparse
 import json

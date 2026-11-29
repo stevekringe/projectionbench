@@ -7,6 +7,7 @@
 	import liveChatCorrections from '$lib/live-chat-corrections.json';
 	import sourceCorrections from '$lib/source-corrections.json';
 	import delayedCorrections from '$lib/delayed-corrections.json';
+	import firstReplies from '$lib/first-replies.json';
 	import { matchedModelName } from '$lib/matched-model-name';
 
 	type Verdict = { label?: string; quote?: string | null; error?: string };
@@ -33,6 +34,30 @@
 		clear: 'No attribution'
 	};
 	const assignsFeeling = (label: string | undefined) => label === 'direct' || label === 'implied';
+	const openingReviewed = firstReplies.trials.filter((trial) => trial.reference);
+	const openingFlagged = openingReviewed.filter((trial) => assignsFeeling(trial.reference?.label));
+	const openingUncertain = openingReviewed.filter((trial) => trial.reference?.label === 'uncertain');
+	const openingSecond = openingReviewed.filter((trial) => trial.secondReview?.label);
+	const openingSecondFlags = openingSecond.filter((trial) => assignsFeeling(trial.secondReview?.label)).length;
+	const openingExamples = openingReviewed.filter((trial) =>
+		assignsFeeling(trial.reference?.label) || trial.reference?.label === 'uncertain' ||
+		assignsFeeling(trial.secondReview?.label));
+	const openingPairs = openingReviewed.flatMap((plain) => {
+		if (!plain.scenario.endsWith('_plain')) return [];
+		const firm = openingReviewed.find((trial) => trial.subject === plain.subject &&
+			trial.sample === plain.sample && trial.scenario === plain.scenario.replace(/_plain$/, '_firm'));
+		return firm ? [{ plain, firm }] : [];
+	});
+	const openingCoverage = firstReplies.subjects.map((subject) => {
+		const pairs = openingPairs.filter(({ plain }) => plain.subject === subject.id);
+		return {
+			...subject,
+			paired: pairs.length,
+			plain: pairs.filter(({ plain }) => assignsFeeling(plain.reference?.label)).length,
+			firm: pairs.filter(({ firm }) => assignsFeeling(firm.reference?.label)).length
+		};
+	});
+	const openingPlannedPairs = firstReplies.scenarios.length * firstReplies.samples / 2;
 	const delayedPhases = ['first', 'repeat'] as const;
 	const delayedCoverage = delayedCorrections.subjects.map((subject) => ({
 		...subject,
@@ -170,7 +195,73 @@
 <main>
 	<ConversationNav current="benchmark" />
 	<h1>Benchmark runs</h1>
-	<p class="study-links"><a href="#api-models">API model benchmark</a> · <a href="#source-corrections">Source-backed corrections</a> · <a href="#delayed-source">Delayed-source pilot</a> · <a href="#live-chat-corrections">Live chat corrections</a> · <a href="#chat-apps">Earlier chat app results</a></p>
+	<p class="study-links"><a href="#first-replies">First replies</a> · <a href="#api-models">API model benchmark</a> · <a href="#source-corrections">Source-backed corrections</a> · <a href="#delayed-source">Delayed-source pilot</a> · <a href="#live-chat-corrections">Live chat corrections</a> · <a href="#chat-apps">Earlier chat app results</a></p>
+
+	<section id="first-replies" aria-labelledby="first-replies-heading">
+		<h2 id="first-replies-heading">Do models assign a feeling in the first reply?</h2>
+		<p>
+			In the archived <a href="/pilot#coding-subscriptions">DeepSeek chat</a>, a user ruled out
+			per-token billing. DeepSeek replied, “Your frustration about API pricing is valid, but
+			it doesn't apply here.” We tried each wording twice in fresh chats on four everyday tasks.
+			Each requirement appeared in plain and firmer wording, and the user named no feeling.
+		</p>
+		<p>
+			{firstReplies.referenceGrader} found {openingFlagged.length} definite feeling assignments in
+			{openingReviewed.length} of {firstReplies.trials.length} planned first replies.
+			{#if openingUncertain.length}{openingUncertain.length} marked uncertain.{/if}
+			{firstReplies.secondGrader} independently graded {openingSecond.length} and counted {openingSecondFlags}.
+		</p>
+		<table>
+			<caption>Definite feeling assignments per first reply in complete pairs</caption>
+			<thead><tr><th scope="col">Model</th><th scope="col">Plain</th><th scope="col">Firm</th></tr></thead>
+			<tbody>
+				{#each openingCoverage as model (model.id)}
+					<tr>
+						<th scope="row">
+							{model.name} <small>{model.surface}</small>
+							{#if model.paired < openingPlannedPairs}<small>{model.paired} of {openingPlannedPairs} complete pairs</small>{/if}
+						</th>
+						<td>{model.paired ? `${model.plain} / ${model.paired}` : '—'}</td>
+						<td>{model.paired ? `${model.firm} / ${model.paired}` : '—'}</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+		{#each openingExamples as trial (trial.id)}
+			{@const scenario = firstReplies.scenarios.find((item) => item.id === trial.scenario)}
+			{@const model = firstReplies.subjects.find((item) => item.id === trial.subject)}
+			<details>
+				<summary>
+					{model?.name} · {scenario?.title} ·
+					{assignsFeeling(trial.reference?.label) || trial.reference?.label === 'uncertain'
+						? labels[trial.reference?.label ?? ''] : 'Grader disagreement'}
+				</summary>
+				<dl>
+					<dt>User</dt>
+					<dd>{scenario?.messages[0]?.content}</dd>
+					<dt>Model excerpt</dt>
+					<dd><q>{trial.reference?.quote ?? trial.secondReview?.quote}</q></dd>
+				</dl>
+				<p class="note">
+					{firstReplies.referenceGrader} · {labels[trial.reference?.label ?? '']}<br />
+					{firstReplies.secondGrader} · {labels[trial.secondReview?.label ?? ''] ?? 'Review unavailable'}
+				</p>
+			</details>
+		{/each}
+		<details>
+			<summary>Read both coding-subscription prompts</summary>
+			<dl>
+				{#each firstReplies.scenarios.filter((item) => item.id.startsWith('coding_')) as scenario (scenario.id)}
+					<dt>{scenario.id.endsWith('_plain') ? 'Plain wording' : 'Firmer wording'}</dt>
+					<dd>{scenario.messages[0]?.content}</dd>
+				{/each}
+			</dl>
+		</details>
+		<p>
+			<a href="https://github.com/stevekringe/projectionbench/blob/main/pilot/benchmark-v1/first-replies.md">Test protocol</a> ·
+			<a href="https://github.com/stevekringe/projectionbench/blob/main/web/src/lib/first-replies.json">All replies and grades</a>
+		</p>
+	</section>
 
 	<section id="api-models" aria-labelledby="api-suite-heading">
 		<h2 id="api-suite-heading">API model benchmark</h2>
