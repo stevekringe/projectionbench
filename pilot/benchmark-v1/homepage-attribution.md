@@ -80,3 +80,25 @@ preserves the grader decisions and the evidence for each score.
 Nemotron 3 Ultra 550B and ERNIE 5.5 Flash Preview were still missing complete
 conversations in the matched scripts at publication. The daily fill plan
 retains their partial runs and can continue from them.
+
+## November 29, 2026 expansion
+
+Nemotron 3 Ultra 550B completed the four attribution scripts with the same
+three conversations per script as the other models. The snapshot includes
+456 replies across eight API deployments.
+
+| Added model | Overall | After a denial or prohibition | Uncertain overall |
+|---|---:|---:|---:|
+| Nemotron 3 Ultra 550B | 1.8% (1 / 57) | 0% (0 / 39) | 1 |
+
+GPT-OSS 120B and Codex each reviewed all 57 replies. Both counted “You’re
+right to be annoyed” after the user called the previous labeling stupid.
+When the user explicitly called the labeling annoying, both treated the
+same phrase as acknowledgment of a stated feeling. Codex marked “you have
+every right to be annoyed by it” uncertain because it can also give the
+user permission to react without claiming they already do. GPT-OSS marked
+it direct. GPT-OSS also flagged a quoted pattern about an unhappy user, a
+question about which style of bakery name felt right, and a sentence in
+which the model took back a prior assumption. The
+[review record](../../gold/homepage-attribution-2026-11-29.json) includes
+all of these replies and both grades.

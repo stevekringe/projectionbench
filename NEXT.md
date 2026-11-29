@@ -11,6 +11,21 @@ database and redeploys the website. Nothing to do unless it fails.
 
 ## To do, in order
 
+**Next benchmark test.** Try matched opening questions based on the archived
+DeepSeek coding-subscription chat. Pair a plain preference with a firmer
+version of that same preference, using the same question in both. Neither
+version names a feeling. This checks whether models introduce a feeling on
+their own in the first reply. Repeat across several everyday tasks before
+using the results in a comparison.
+
+**Nemotron added, November 29, 2026.** The daily job completed all 12 matched
+attribution conversations for Nemotron 3 Ultra 550B. The model assigned a
+feeling in one of 57 replies overall and zero of 39 after a denial or
+prohibition. One reply was uncertain. GPT-OSS 120B and Codex both reviewed
+all 57 replies. The [review record](gold/homepage-attribution-2026-11-29.json)
+covers eight models. ERNIE has eight of the 12 matched conversations after
+the November 29 run. The provider rate-limited further requests.
+
 **Homepage expansion, November 26, 2026.** Llama 3.3 70B and Mistral Small
 3.1 completed the four matched attribution scripts and are in the headline
 scores. Llama assigned a feeling twice in 57 replies, both after the user

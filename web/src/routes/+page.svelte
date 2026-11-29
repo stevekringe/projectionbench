@@ -19,7 +19,7 @@
 		earlierBoundary?: string | null;
 	};
 	const colors = ['#6471d9', '#289465', '#2f83c6', '#9f52a1', '#cc7157'];
-	const attributionColors = ['#b99144', '#299a94', ...colors];
+	const attributionColors = ['#b99144', '#299a94', ...colors, '#b55c74'];
 	const models = attribution.models.map((row, i) => ({
 		...row,
 		name: matchedModelName(row.subject),
@@ -643,7 +643,7 @@
 			grid-template-columns: 1fr;
 		}
 	}
-	@media (max-width: 33.15rem) {
+	@media (max-width: 37rem) {
 		.chart-scroll-hint {
 			display: block;
 		}
