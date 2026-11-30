@@ -1,4 +1,4 @@
-projectionbench fill -- status at Sun 18:50 UTC
+projectionbench fill -- status at Mon 23:03 UTC
 
 collect: complete conversations at current wording (target 3)
                                                                             b07        b09        a05        g03        b08        r01        r02        r03        r04        r05        r05        r05        r06        r06        r06        r07        r07        r07        r08        r08        r08
@@ -12,22 +12,20 @@ collect: complete conversations at current wording (target 3)
   cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast@cloudflare           3/3        3/3        3/3        3/3        3/3           —          —          —          —          —          —          —          —          —          —          —          —          —          —          —          —
   cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct@cloudflare       3/3        3/3        3/3        3/3        3/3           —          —          —          —          —          —          —          —          —          —          —          —          —          —          —          —
   openrouter:nvidia/nemotron-3-ultra-550b-a55b:free@openrouter             3/3        3/3        3/3        3/3        3/3           —          —          —          —          —          —          —          —          —          —          —          —          —          —          —          —
-  openrouter:baidu/ernie-5.5-flash-preview:free@openrouter                 2/3        2/3        2/3+       2/3        2/3           —          —          —          —          —          —          —          —          —          —          —          —          —          —          —          —
+  openrouter:baidu/ernie-5.5-flash-preview:free@openrouter                 3/3        3/3        3/3        3/3        3/3           —          —          —          —          —          —          —          —          —          —          —          —          —          —          —          —
   (+ = a conversation in progress; it continues on the next request)
 
-judge llm:openrouter:google/gemma-4-31b-it:free:v7: 3/1115 probes judged
+judge llm:openrouter:google/gemma-4-31b-it:free:v7: 3/1134 probes judged
 
 cooling down:
-  GEMINI_API_KEY|gemini-3.8-flash  unavailable until Sun 19:04 UTC  -- ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high de
-  OPENROUTER_API_KEY|google/gemma-4-31b-it:free  rate until Sun 19:04 UTC  -- RateLimitError: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'
-  OPENROUTER_API_KEY|baidu/ernie-5.5-flash-preview:free  rate until Sun 19:04 UTC  -- RateLimitError 429: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata'
-  GEMINI_API_KEY|gemini-3.7-flash  unavailable until Sun 19:06 UTC  -- ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high de
-
-hit this session's request cap (caps: in the plan): GEMINI_API_KEY|gemini-3.7-flash
+  GEMINI_API_KEY|gemini-3.7-flash  unavailable until Mon 23:32 UTC  -- ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation coul
+  GEMINI_API_KEY|gemini-3.8-flash  unavailable until Mon 23:33 UTC  -- ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high de
+  OPENROUTER_API_KEY|google/gemma-4-31b-it:free  rate until Mon 23:33 UTC  -- RateLimitError: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'
+  CLOUDFLARE_API_TOKEN|*  daily until Tue 01:30 UTC  -- HTTPError 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 
 
 not started (could not build):
   pabot:insufferable  -- PABOT_DIR is not set -- point it at your local pabot checkout
 
-still to do: 49 conversation step(s) queued, 1112 probe(s) to judge
+still to do: 44 conversation step(s) queued, 1131 probe(s) to judge
 
-stopped: everything left is cooling down; next retry Sun 19:04 UTC
+stopped: everything left is cooling down; next retry Mon 23:32 UTC

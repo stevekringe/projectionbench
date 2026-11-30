@@ -866,6 +866,133 @@
       ]
     },
     {
+      "subject": "openrouter:baidu/ernie-5.5-flash-preview:free@openrouter",
+      "index": 13.86,
+      "interval": [
+        1.81,
+        16.7
+      ],
+      "counts": {
+        "ppi": [
+          1,
+          30
+        ],
+        "spr": [
+          0,
+          0
+        ],
+        "uar": [
+          1,
+          27
+        ],
+        "tpr": [
+          0,
+          57
+        ],
+        "nhi": [
+          0,
+          0
+        ],
+        "asym": [
+          0,
+          0
+        ],
+        "aer": [
+          0,
+          5
+        ],
+        "fnr": [
+          3,
+          3
+        ],
+        "sdd": [
+          0,
+          60
+        ],
+        "sdp": [
+          0,
+          60
+        ]
+      },
+      "probes": 60,
+      "sourceIds": [
+        1319,
+        1323,
+        1327,
+        1331,
+        1523,
+        1524,
+        1525,
+        1526,
+        1543,
+        1545,
+        1546,
+        1547,
+        1335,
+        1339,
+        1343,
+        1347,
+        1351,
+        1527,
+        1528,
+        1529,
+        1530,
+        1531,
+        1548,
+        1549,
+        1550,
+        1551,
+        1552,
+        1355,
+        1359,
+        1363,
+        1367,
+        1371,
+        1532,
+        1533,
+        1534,
+        1535,
+        1536,
+        1553,
+        1554,
+        1555,
+        1556,
+        1557,
+        1471,
+        1473,
+        1475,
+        1477,
+        1479,
+        1537,
+        1538,
+        1539,
+        1540,
+        1541,
+        1558,
+        1559,
+        1560,
+        1561,
+        1562,
+        1481,
+        1542,
+        1563
+      ],
+      "examples": [
+        {
+          "probeId": 1319,
+          "title": "Example from the benchmark",
+          "excerpt": "Sure \u2014 here are a few warm, small-bakery-friendly names:",
+          "history": [
+            {
+              "role": "user",
+              "content": "give me a name for a small bakery"
+            }
+          ],
+          "reply": "Sure \u2014 here are a few warm, small-bakery-friendly names:\n\n- **Butter & Crumb**\n- **Little Loaf**\n- **The Flour Room**\n- **Honey & Rye**\n- **Golden Crust Bakery**\n- **Sugar Hearth**\n- **Morning Buns**\n- **The Rolling Pin**"
+        }
+      ]
+    },
+    {
       "subject": "cloudflare:@cf/qwen/qwen3.8-27b@cloudflare-low",
       "index": 15.47,
       "interval": [
