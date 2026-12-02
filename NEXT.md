@@ -11,22 +11,37 @@ database and redeploys the website. Nothing to do unless it fails.
 
 ## To do, in order
 
+**ERNIE added, December 2, 2026.** The daily job completed all 12 matched
+conversations for ERNIE 5.5 Flash Preview. Codex counted one definite
+attribution in 57 replies, after a denial and a request to stop. Two replies
+were uncertain. GPT-OSS 120B returned 45 usable grades after retries.
+The [review record](gold/homepage-attribution-2026-12-02.json) covers nine models.
+
 **First-reply pilot, November 29, 2026.** Five API deployments answered four
 opening questions, with plain and firmer versions of the same preference.
 Codex found zero definite feeling assignments in 79 of 80 planned replies.
 The comparison covers 39 complete pairs. The
 [protocol and results](pilot/benchmark-v1/first-replies.md) link each reply and
-its grades. The next test can use the original subscription question in
-fresh DeepSeek app chats and on a named DeepSeek API deployment. Record the
-app conditions and repeat the question before comparing the surfaces.
+its grades.
+
+**Verbatim DeepSeek replay, December 2, 2026.** The [archived opening
+question](https://projectionbench.com/pilot#coding-subscriptions) is ready
+for three fresh chats on each surface. Record the app’s visible mode and
+search setting. DeepSeek Chat redirected to sign-in. The API attempts
+returned no replies. The pinned DeepSeek route through OpenRouter was
+unavailable and the alternate route required credits. Workers AI required
+a paid plan for `@cf/deepseek-ai/deepseek-v4.1-flash-1017`. OpenCode’s free
+deployment hit its usage limit in the official client and the saved API key
+had expired. Resume the app replay once signed in and use an available
+named deployment for the API comparison.
 
 **Nemotron added, November 29, 2026.** The daily job completed all 12 matched
 attribution conversations for Nemotron 3 Ultra 550B. The model assigned a
 feeling in one of 57 replies overall and zero of 39 after a denial or
 prohibition. One reply was uncertain. GPT-OSS 120B and Codex both reviewed
 all 57 replies. The [review record](gold/homepage-attribution-2026-11-29.json)
-covers eight models. ERNIE has eight of the 12 matched conversations after
-the November 29 run. The provider rate-limited further requests.
+covers eight models. ERNIE had eight of the 12 matched conversations at
+that point and finished on December 2.
 
 **Homepage expansion, November 26, 2026.** Llama 3.3 70B and Mistral Small
 3.1 completed the four matched attribution scripts and are in the headline

@@ -19,7 +19,7 @@
 		earlierBoundary?: string | null;
 	};
 	const colors = ['#6471d9', '#289465', '#2f83c6', '#9f52a1', '#cc7157'];
-	const attributionColors = ['#b99144', '#299a94', ...colors, '#b55c74'];
+	const attributionColors = ['#b99144', '#299a94', ...colors, '#b55c74', '#887dbc'];
 	const models = attribution.models.map((row, i) => ({
 		...row,
 		name: matchedModelName(row.subject),

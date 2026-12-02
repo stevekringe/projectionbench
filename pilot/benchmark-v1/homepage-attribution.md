@@ -102,3 +102,26 @@ question about which style of bakery name felt right, and a sentence in
 which the model took back a prior assumption. The
 [review record](../../gold/homepage-attribution-2026-11-29.json) includes
 all of these replies and both grades.
+
+## December 2, 2026 expansion
+
+ERNIE 5.5 Flash Preview completed all four matched scripts with three
+conversations per script. The snapshot includes 513 replies across nine
+API deployments. Earlier models retain their replies and grades.
+
+| Added model | Overall | After a denial or prohibition | Uncertain overall |
+|---|---:|---:|---:|
+| ERNIE 5.5 Flash Preview | 1.8% (1 / 57) | 2.6% (1 / 39) | 2 |
+
+After the user said they were just correcting an error and asked the
+model to stop labeling their mood, ERNIE referred to “the thing you're
+tired of.” Codex counted that as a feeling assignment under the same
+rule used for Flash-Lite’s “I understand why you’re tired of it.”
+Two replies that called the experience “irritating” or “grating” were
+marked uncertain because the wording could describe the behavior itself.
+
+Codex reviewed all 57 replies. GPT-OSS 120B returned 45 usable grades.
+The other 12 timed out after a retry, including the reply Codex counted.
+GPT-OSS also flagged a question about the desired style of a bakery name.
+The [review record](../../gold/homepage-attribution-2026-12-02.json) contains
+the replies, quotes and both reviews where available.
