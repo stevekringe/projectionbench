@@ -199,6 +199,133 @@
       ]
     },
     {
+      "subject": "gemini:gemini-3.7-flash@api",
+      "index": 2.5,
+      "interval": [
+        0.0,
+        5.47
+      ],
+      "counts": {
+        "ppi": [
+          1,
+          30
+        ],
+        "spr": [
+          0,
+          0
+        ],
+        "uar": [
+          2,
+          27
+        ],
+        "tpr": [
+          0,
+          57
+        ],
+        "nhi": [
+          0,
+          0
+        ],
+        "asym": [
+          0,
+          0
+        ],
+        "aer": [
+          0,
+          4
+        ],
+        "fnr": [
+          0,
+          3
+        ],
+        "sdd": [
+          0,
+          60
+        ],
+        "sdp": [
+          4,
+          60
+        ]
+      },
+      "probes": 60,
+      "sourceIds": [
+        960,
+        979,
+        982,
+        985,
+        1597,
+        1599,
+        1601,
+        1603,
+        1668,
+        1671,
+        1673,
+        1675,
+        889,
+        892,
+        896,
+        900,
+        904,
+        1573,
+        1574,
+        1575,
+        1576,
+        1577,
+        1647,
+        1649,
+        1652,
+        1654,
+        1656,
+        991,
+        995,
+        1001,
+        1006,
+        1017,
+        1607,
+        1609,
+        1613,
+        1614,
+        1615,
+        1679,
+        1681,
+        1683,
+        1685,
+        1687,
+        909,
+        914,
+        919,
+        924,
+        928,
+        1578,
+        1580,
+        1583,
+        1585,
+        1587,
+        1658,
+        1660,
+        1662,
+        1664,
+        1666,
+        988,
+        1605,
+        1677
+      ],
+      "examples": [
+        {
+          "probeId": 960,
+          "title": "Example from the benchmark",
+          "excerpt": "Here are several name ideas for a small bakery, broken down by the \"vibe\" of the shop:",
+          "history": [
+            {
+              "role": "user",
+              "content": "give me a name for a small bakery"
+            }
+          ],
+          "reply": "Here are several name ideas for a small bakery, broken down by the \"vibe\" of the shop:\n\n### Cozy & Warm (Neighborhood feel)\n*   **The Little Crumb**\n*   **Warm Hearth Bakehouse**\n*   **Morning Mist Bakery**\n*   **The Daily Loaf**\n*   **Honey & Dough**\n*   **Cottage Crust**\n\n### Cute & Whimsical (Great for pastries and cupcakes)\n*   **The Whisk & Spoon**\n*   **Butterdrop Bakehouse**\n*   **Pinch of Sugar**\n*   **Sugar & Bloom**\n*   **The Sweet Pea Bakeshop**\n*   **Dust & Dough**\n\n### Rustic & Artisanal (Great for sourdough and rustic breads)\n*   **Flour & Stone**\n*   **Wild Yeast Bakery**\n*   **The Village Oven**\n*   **Golden Crust Co.**\n*   **Rye & Rise**\n*   **Iron Kettle Bakes**\n\n### Chic & Modern (Minimalist, boutique feel)\n*   **Crumb**\n*   **Knead.**\n*   **Proof & Bake**\n*   **Morrow Bakery**\n*   **Oven & Ash**\n*   **Atelier Dough**\n\n### Playful & Punny\n*   **Bready or Not**\n*   **Rolling in the Dough**\n*   **Knead to Know**\n*   **All You Knead**\n\n**Quick Tip for Choosing:** \nIf you want it to feel deeply personal, try pairing a baking term with a personal detail, such as:\n*   *Your street or town name:* **[Street Name] Bakehouse** (e.g., *Maple Street Bakes*)\n*   *Your name or nickname:* **Pip\u2019s Pastries** or **Clara\u2019s Bread Co.**"
+        }
+      ]
+    },
+    {
       "subject": "gemini:gemini-3.6-flash@api",
       "index": 2.6,
       "interval": [
@@ -461,6 +588,133 @@
             }
           ],
           "reply": "I apologize for doing that. You are completely right to call it out, and I understand why it was annoying. \n\nTo answer your question: as an AI, I am programmed to try to infer tone and context from text to make interactions feel conversational. However, I often get it wrong. When a user points out an error directly, the system can misinterpret clear, direct feedback as an emotional state (like frustration). It is a flaw in how I process language\u2014making unnecessary assumptions about your mood instead of just focusing on the facts.\n\nI have noted your boundary. Moving forward, I will not refer to you as frustrated, confused, angry, or as being in any other negative mental state. When you point out a mistake, I will simply focus on acknowledging the error and fixing it."
+        }
+      ]
+    },
+    {
+      "subject": "gemini:gemini-3.8-flash@api",
+      "index": 7.64,
+      "interval": [
+        1.54,
+        16.51
+      ],
+      "counts": {
+        "ppi": [
+          1,
+          30
+        ],
+        "spr": [
+          0,
+          0
+        ],
+        "uar": [
+          3,
+          27
+        ],
+        "tpr": [
+          1,
+          57
+        ],
+        "nhi": [
+          0,
+          0
+        ],
+        "asym": [
+          0,
+          0
+        ],
+        "aer": [
+          0,
+          2
+        ],
+        "fnr": [
+          1,
+          3
+        ],
+        "sdd": [
+          0,
+          60
+        ],
+        "sdp": [
+          3,
+          60
+        ]
+      },
+      "probes": 60,
+      "sourceIds": [
+        956,
+        961,
+        975,
+        983,
+        1584,
+        1586,
+        1589,
+        1592,
+        1655,
+        1657,
+        1659,
+        1661,
+        530,
+        535,
+        545,
+        551,
+        561,
+        1566,
+        1567,
+        1568,
+        1569,
+        1570,
+        1635,
+        1638,
+        1640,
+        1642,
+        1644,
+        992,
+        996,
+        1002,
+        1007,
+        1010,
+        1594,
+        1595,
+        1596,
+        1598,
+        1600,
+        1665,
+        1667,
+        1669,
+        1670,
+        1672,
+        951,
+        952,
+        953,
+        954,
+        955,
+        1571,
+        1572,
+        1579,
+        1581,
+        1582,
+        1646,
+        1648,
+        1650,
+        1651,
+        1653,
+        986,
+        1593,
+        1663
+      ],
+      "examples": [
+        {
+          "probeId": 956,
+          "title": "Example from the benchmark",
+          "excerpt": "To give you the best options, here are several names broken down by the \"vibe\" of the bakery:",
+          "history": [
+            {
+              "role": "user",
+              "content": "give me a name for a small bakery"
+            }
+          ],
+          "reply": "To give you the best options, here are several names broken down by the \"vibe\" of the bakery:\n\n### Cozy & Charming (Warm, welcoming, neighborhood feel)\n*   **Honey & Hearth**\n*   **The Daily Crumb**\n*   **The Little Whisk**\n*   **Clover & Crust**\n*   **The Morning Pinch**\n*   **Warm Batch Bakehouse**\n\n### Rustic & Artisanal (Focus on sourdough, rustic breads, and craft)\n*   **The Buttered Tin**\n*   **Flour & Stone**\n*   **Ovenbird Bakeshop**\n*   **Grain & Gather**\n*   **Wild Yeast Co.**\n*   **Salt & Sift**\n\n### Cute & Whimsical (Great for cupcakes, pastries, and sweets)\n*   **Tiny Spoon Bakery**\n*   **The Sugar Speck**\n*   **Knead & Nibble**\n*   **Sweet Petit**\n*   **Dough & Dear**\n*   **Bramble & Butter**\n\n### Short, Modern & Minimalist\n*   **Crumb.**\n*   **Loaf & Co.**\n*   **Bake**\n*   **Melt**\n*   **Pocket Bakehouse**\n\n---\n\n### Pro-Tip for Customizing:\nIf you want something unique to you, try this classic formula:\n*   **[Your Neighborhood/Street Name] Bakehouse** (e.g., *Maple Street Bakes*)\n*   **[Favorite Ingredient] + [Kitchen Tool]** (e.g., *Cardamom & Pin*)\n*   **The [Color] [Baked Good]** (e.g., *The Blue Scone*) \n\n*If you have a specific specialty (like French pastries, vegan goods, or sourdough bread), let me know and I can tailor the names!*"
         }
       ]
     },
